@@ -126,6 +126,43 @@ or a later visible effect. The missing link is a downstream reader of receiver
 such behavior. This storage result leaves the actor-lifetime, reentrant
 snapshot and presentation gates above unchanged.
 
+## Separate Scene selector 0x40 caller
+
+Scene selector `0x40` reaches another direct call to the same word-store
+helper. This is an internal Scene selector, without an established wire
+opcode or producer. Its inverse mapping is:
+
+| Selector-map byte | Jump slot | Jump-table cell | Case VA |
+|---|---|---|---|
+| `0x00663C48` = `0x3C` | `0x3C` | `0x00663BD8` | `0x00663966` |
+
+The inverse query over the published selector domain `0..0x63` found only
+selector `0x40` for that case. The selector map begins at `0x00663C08`
+and the jump table at `0x00663AE8`.
+
+The entry prefix retains the payload pointer in ESI at `0x00662D46` and
+the incoming actor receiver in EDI at `0x00662D4A`. At `0x00662D54`, it
+calls actor virtual `+0x268`, then requires full EAX=0 to continue. Retaining
+the actor and payload pointer across that call requires physical register
+preservation and current object/backing continuity.
+
+At `0x00663966`, the case loads a full u32 from payload `+0x00` into EDX.
+It pushes that word at `0x00663968`, forms ECX=actor+0x1110 at
+`0x00663969`, and calls `0x007A5260` at `0x0066396F`. Unlike the
+selector-0x3B caller's zero-extended u16, this input preserves all 32 bits
+in the helper's EAX. Each of the two published 16-bit destinations receives
+only input & 0xFFFF. The pointer-derived destination retains its unnamed
+owner and the same alias uncertainty.
+
+The selected entry and case do not check the supplied payload length or
+copy its pointee. Four readable current bytes, normal return, actor lifetime
+and non-atomic input continuity remain conditions. The helper's EAX is not
+a success status, and this case does not test it. After the setter and
+epilogue check return normally, `0x00663985` executes RET 0x0C.
+The epilogue callee remains opaque. No dispatcher return-value semantics,
+motion-bank selection, enum domain, downstream reader or visible effect
+follows from this additional caller.
+
 ## Binary and method
 
 The input is retail 1.23b `ffxivgame.exe`, PE32 x86, size 15996808 bytes,
@@ -159,6 +196,16 @@ ranges: `[0x00662D30,0x00662D78)`, `[0x006638A4,0x006638E0)` and
 `[0x00663AD4,0x00663AE8)`, totaling 152 bytes and 53 instructions. The unique
 `FUN_007a5260` row has RVA `0x3A5260` and size `0x14`; its dense complete
 range `[0x007A5260,0x007A5274)` contains 20 bytes and five instructions.
-The full Scene dispatcher, its tables and the constructor body were not read
-from the original PE for this finding. Their remaining edges use the published
+The 0x0144 observation did not read the full Scene dispatcher, its tables or
+the constructor body from the original PE. Those edges use the published
 sources above.
+
+The separate selector-0x40 observation decoded only the entry prefix
+`[0x00662D30,0x00662D78)`, case `[0x00663966,0x00663988)` and complete
+setter `[0x007A5260,0x007A5274)`, totaling 126 bytes and 40 instructions.
+Capstone 5.0.7 x86-32 and pefile 2024.8.26 checked those original raw-backed
+instructions against the same executable identity before and after.
+Its data query read the 100 selector bytes and only their mapped four-byte
+jump cells, retaining the exact inverse result above. No other case or full
+dispatcher body was decoded. The 0x0144 route above uses its published table
+sources separately.
