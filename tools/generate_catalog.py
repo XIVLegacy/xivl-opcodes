@@ -172,6 +172,20 @@ UNSUPPORTED_NOTE_PREFIXES = (
 
 OVERRIDES = [
     (
+        "MapClientbound",
+        "0x01fd",
+        "_0x01FD",
+        "",
+        "no_pcap_evidence; dispatch_range_evidence=data/zone_dispatch_map.json#dispatcher "
+        "range_max_opcode 0x01f6; static_opcode_bounds=no dedicated slot in zone dummy "
+        "dispatcher range 0x0001..0x01f6 and FUN_00DBFD10 drives only no-op stubs; "
+        "static_consumer_scan=direct switches FUN_004DC690 (highest case 0x01a8) and "
+        "FUN_004CE190 (highest case 0x01e1) have no real consumer; "
+        "static_opcode_compare=none_found; scan_boundary=absence is a lower bound from "
+        "static references and computed or vtable transfers are not excluded; "
+        "evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC",
+    ),
+    (
         "MapServerbound",
         "0x0001",
         "PingPacket",
@@ -1225,6 +1239,55 @@ OVERRIDES = [
     ),
 ]
 
+BOUNDS_PAGE = "xivl-decomp:docs/net/opcode-handling-bounds.md"
+
+# (bucket, opcode, name, token) appended once to the existing notes.
+NOTE_TOKEN_APPENDS = [
+    (
+        "LobbyClientbound",
+        "0x0002",
+        "Error",
+        f"static_consumer_boundary=no lobby Down consumer found for 0x0002 and the "
+        f"retail lobby error opcode is 0x01f5; evidence={BOUNDS_PAGE}; evidence_tier=STATIC",
+    ),
+    (
+        "LobbyClientbound",
+        "0x0010",
+        "_0x0010",
+        f"static_consumer_boundary=dispatcher slot in RaptureLobbyCallback is a no-op stub, "
+        f"real consumer FUN_00DAAC30 CharaMakeOperation; evidence={BOUNDS_PAGE}; "
+        f"evidence_tier=STATIC",
+    ),
+    (
+        "LobbyClientbound",
+        "0x0017",
+        "RetainerListPacket",
+        f"static_consumer_boundary=two consumers found, ServiceLoginOperation and "
+        f"CharaMakeOperation; evidence={BOUNDS_PAGE}; evidence_tier=STATIC",
+    ),
+    (
+        "LobbyClientbound",
+        "0x01f5",
+        "_0x01F5",
+        f"static_consumer_boundary=error consumers FUN_00DA9EC0 and FUN_004E2850 "
+        f"(cmp word [edi+2],1F5h at 0x004e2bde) with lobby identity INFERRED; "
+        f"evidence={BOUNDS_PAGE}; evidence_tier=STATIC",
+    ),
+]
+for _op in (
+    "0x00d2 0x012c 0x0147 0x0171 0x0172 0x0173 0x0174 0x018c 0x01c2 0x01f4 0x01f5 0x01f6"
+).split():
+    NOTE_TOKEN_APPENDS.append(
+        (
+            "MapClientbound",
+            _op,
+            f"_0x{int(_op, 16):04X}",
+            f"static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in "
+            f"FUN_004DC690 or FUN_004CE190 (lower bound from static references); "
+            f"evidence={BOUNDS_PAGE}; evidence_tier=STATIC",
+        )
+    )
+
 UNSUPPORTED_IMPLEMENTATION_OVERRIDES = [
     ("WorldMapBackend", "0x1000", "SessionBeginConfirmPacket"),
     ("WorldMapBackend", "0x1000", "SessionBeginPacket"),
@@ -1247,6 +1310,7 @@ UNSUPPORTED_IMPLEMENTATION_OVERRIDES = [
     ("WorldMapBackend", "0x1030", "LinkshellInviteCancelPacket"),
     ("WorldMapBackend", "0x1031", "LinkshellLeavePacket"),
     ("WorldMapBackend", "0x1032", "LinkshellRankChangePacket"),
+    ("MapClientbound", "0x01fd", "_0x01FD"),
 ]
 
 REVERIFY_OVERRIDES = [
@@ -3362,6 +3426,15 @@ def main() -> int:
             warned += 1
 
     print(f"\nApplied {applied} note overrides ({skipped} skipped, {warned} warnings)")
+
+    for bucket, opcode_hex, name, token in NOTE_TOKEN_APPENDS:
+        for e in top["lists"][bucket]:
+            if e["opcodeHex"] == opcode_hex and e.get("name") == name:
+                e["notes"] = append_note_token(e.get("notes", ""), token)
+                break
+        else:
+            print(f"  WARN: no entry found for {bucket} {opcode_hex} {name}")
+            warned += 1
 
     retired_applied = 0
     retired_skipped = 0

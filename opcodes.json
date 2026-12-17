@@ -156,7 +156,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "implementationServiceRelabel=same_wire_integer_used_by_World/Map_at_0x0002; no_reference_Lobby_Server_packet_class_at_this_opcode; not_a_parity_discrepancy; no_pcap_evidence",
+          "notes": "implementationServiceRelabel=same_wire_integer_used_by_World/Map_at_0x0002; no_reference_Lobby_Server_packet_class_at_this_opcode; not_a_parity_discrepancy; no_pcap_evidence; static_consumer_boundary=no lobby Down consumer found for 0x0002 and the retail lobby error opcode is 0x01f5; evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC",
           "retail_class_name": "Application::Main::Menu::Bootup::RaptureLobbyCallback"
         },
         {
@@ -238,7 +238,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "decomp_source=lobby_dispatcher_decomp; evidence=Lobby s2c dispatcher case 6 (jump-table entry index = (opcode - 0x0001), so opcode 0x0010 lands at slot index 6 when accounting for sparse mapping) routes to RaptureLobbyCallback slot 8. Slot 8 entry exists in the vtable but its body was not decoded in the #4 pass.; likely_role=Game-login response / lobby-to-game transition",
+          "notes": "decomp_source=lobby_dispatcher_decomp; evidence=Lobby s2c dispatcher case 6 (jump-table entry index = (opcode - 0x0001), so opcode 0x0010 lands at slot index 6 when accounting for sparse mapping) routes to RaptureLobbyCallback slot 8. Slot 8 entry exists in the vtable but its body was not decoded in the #4 pass.; likely_role=Game-login response / lobby-to-game transition; static_consumer_boundary=dispatcher slot in RaptureLobbyCallback is a no-op stub, real consumer FUN_00DAAC30 CharaMakeOperation; evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC",
           "retail_class_name": "Application::Main::Menu::Bootup::RaptureLobbyCallback"
         },
         {
@@ -292,7 +292,7 @@
             496
           ],
           "confidence": "implemented",
-          "notes": "lobby_census_evidence=xivl-captures@458115d9682a76d4540392ba224d30ba17722b1f:studies/lobby-handshake-triage/derived/record-census.md#client-dispatch-correspondence; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62",
+          "notes": "lobby_census_evidence=xivl-captures@458115d9682a76d4540392ba224d30ba17722b1f:studies/lobby-handshake-triage/derived/record-census.md#client-dispatch-correspondence; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; static_consumer_boundary=two consumers found, ServiceLoginOperation and CharaMakeOperation; evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC",
           "retail_class_name": "Application::Network::LobbyClient::ServiceLoginOperation"
         },
         {
@@ -320,7 +320,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "decomp_source=lobby_dispatcher_decomp; evidence=LobbyLoginOperation slot 1 (recv sparse switch) has cmp eax, 0x1f5 case, paired with the c2s emit at state 4. Same Operation handles both directions for the handshake-completion exchange.; likely_role=Handshake completion / acknowledgment (s2c)",
+          "notes": "decomp_source=lobby_dispatcher_decomp; evidence=LobbyLoginOperation slot 1 (recv sparse switch) has cmp eax, 0x1f5 case, paired with the c2s emit at state 4. Same Operation handles both directions for the handshake-completion exchange.; likely_role=Handshake completion / acknowledgment (s2c); static_consumer_boundary=error consumers FUN_00DA9EC0 and FUN_004E2850 (cmp word [edi+2],1F5h at 0x004e2bde) with lobby identity INFERRED; evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC",
           "retail_class_name": "Application::Network::LobbyClient::LobbyLoginOperation"
         }
       ],
@@ -2352,7 +2352,7 @@
             40
           ],
           "confidence": "pcap_observed",
-          "notes": "pcap_only_no_reference_match; service_inferred=map_default_guess"
+          "notes": "pcap_only_no_reference_match; service_inferred=map_default_guess; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "SetActorTargetAnimatedPacket",
@@ -2712,7 +2712,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.44; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x012c selects case 44 and callback slot 46; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.44; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x012c selects case 44 and callback slot 46; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "SetTalkEventCondition",
@@ -3337,7 +3337,7 @@
             40
           ],
           "confidence": "pcap_observed",
-          "notes": "historical_interpretation=InventorySetEndPacket; historical_implementation_anchor=MapServerOpcode::InventorySetEnd; historical_status=unverified prior catalog association, retained as provenance only; naming=placeholder retained because packet identity is unconfirmed; capture_layout_evidence=data/vendor/captures/payload_layouts.json#layouts.s2c.0x0147; capture_sample_evidence=data/vendor/captures/payload_samples.json#samples.s2c.0x0147; retail_dispatch_evidence=data/zone_dispatch_map.json#cases.65 (case 65 routes to slot 67); default_callback_evidence=xivl-decomp:config/ffxivgame.vtable_slots.jsonl#83702 (ZoneProtoDownDummyCallback slot 67); default_callback_body=xivl-decomp:asm/ffxivgame/009b8900_FUN_00db8900.s#1-6 (RET 0xc); runtime_callback_boundary=xivl-decomp:asm/ffxivgame/009ae520_FUN_00dae520.s#26 selects DummyCallback for one dispatcher call; other runtime callback selection remains unresolved"
+          "notes": "historical_interpretation=InventorySetEndPacket; historical_implementation_anchor=MapServerOpcode::InventorySetEnd; historical_status=unverified prior catalog association, retained as provenance only; naming=placeholder retained because packet identity is unconfirmed; capture_layout_evidence=data/vendor/captures/payload_layouts.json#layouts.s2c.0x0147; capture_sample_evidence=data/vendor/captures/payload_samples.json#samples.s2c.0x0147; retail_dispatch_evidence=data/zone_dispatch_map.json#cases.65 (case 65 routes to slot 67); default_callback_evidence=xivl-decomp:config/ffxivgame.vtable_slots.jsonl#83702 (ZoneProtoDownDummyCallback slot 67); default_callback_body=xivl-decomp:asm/ffxivgame/009b8900_FUN_00db8900.s#1-6 (RET 0xc); runtime_callback_boundary=xivl-decomp:asm/ffxivgame/009ae520_FUN_00dae520.s#26 selects DummyCallback for one dispatcher call; other runtime callback selection remains unresolved; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryListX01Packet",
@@ -4174,7 +4174,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.107; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0171 selects case 107 and callback slot 109; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.107; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0171 selects case 107 and callback slot 109; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x0172",
@@ -4187,7 +4187,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.108; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0172 selects case 108 and callback slot 110; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.108; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0172 selects case 108 and callback slot 110; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x0173",
@@ -4200,7 +4200,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.109; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0173 selects case 109 and callback slot 111; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.109; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0173 selects case 109 and callback slot 111; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x0174",
@@ -4213,7 +4213,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.110; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0174 selects case 110 and callback slot 112; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.110; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0174 selects case 110 and callback slot 112; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "SetPushEventConditionWithTriggerBox",
@@ -4709,7 +4709,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.133; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x018c selects case 133 and callback slot 135; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.133; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x018c selects case 133 and callback slot 135; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x018D",
@@ -5312,7 +5312,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.162; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x01c2 selects case 162 and callback slot 164; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.162; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x01c2 selects case 162 and callback slot 164; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x01C3",
@@ -5749,7 +5749,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.194; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x01f4 selects case 194 and callback slot 196; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.194; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x01f4 selects case 194 and callback slot 196; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x01F5",
@@ -5762,7 +5762,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.195; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x01f5 selects case 195 and callback slot 197; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.195; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x01f5 selects case 195 and callback slot 197; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x01F6",
@@ -5775,7 +5775,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.196; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x01f6 selects case 196 and callback slot 198; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.196; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x01f6 selects case 196 and callback slot 198; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x01FD",
@@ -5783,12 +5783,12 @@
           "opcodeHex": "0x01fd",
           "service": "map",
           "direction": "clientbound",
-          "implementationAnchor": "MapServerOpcode::GameMessage",
+          "implementationAnchor": null,
           "decompAnchor": null,
           "observedIn": [],
           "payloadLengths": [],
-          "confidence": "implemented",
-          "notes": ""
+          "confidence": "blocked",
+          "notes": "no_pcap_evidence; dispatch_range_evidence=data/zone_dispatch_map.json#dispatcher range_max_opcode 0x01f6; static_opcode_bounds=no dedicated slot in zone dummy dispatcher range 0x0001..0x01f6 and FUN_00DBFD10 drives only no-op stubs; static_consumer_scan=direct switches FUN_004DC690 (highest case 0x01a8) and FUN_004CE190 (highest case 0x01e1) have no real consumer; static_opcode_compare=none_found; scan_boundary=absence is a lower bound from static references and computed or vtable transfers are not excluded; evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
         }
       ],
       "WorldMapBackend": [
