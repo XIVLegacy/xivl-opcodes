@@ -1800,6 +1800,14 @@ CLIENT_SEMANTICS_SPECIAL_NOTES = {
         "occupancy_evidence=xivl-decomp@0639836a47760beba608f05d97cafef52c868ffe:docs/net/group-occupancy-apply.md; "
         "evidence_tier=STATIC; "
         "member_count_evidence=xivl-decomp@0639836a47760beba608f05d97cafef52c868ffe:docs/net/content-group-member-rows.md"
+        "; apply_layout=u32 request key word at application +0x00 and u64 key value "
+        "at +0x08, u32 change kind at +0x10, u64 reference values at +0x18 and +0x20,"
+        " u64 group id at +0x28, group name id at +0x40 and NUL-ended name at +0x44; "
+        "request_key=all 96 bits of +0x08 and +0x00 match later member and end "
+        "packets; incomplete_input=entries that never reach the member count hold the"
+        " front of the group request queue; "
+        "consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md;"
+        " evidence_tier=STATIC"
     ),
     "s2c-017f": (
         "retail_client_analysis=FUN_005762E0 routes the eight-entry Group member update; "
@@ -1810,6 +1818,11 @@ CLIENT_SEMANTICS_SPECIAL_NOTES = {
         "capture_evidence=xivl-captures:studies/director-wire-identity/derived/group-members.csv#opcode=0x017F; "
         "client_only=layout and observed values do not establish server behavior; "
         "pcap_service_ambiguous=world,map"
+        "; row_fields=u32 actor id at row +0x00, name id at +0x04, layout id at "
+        "+0x08, u8 flag at +0x0d and name at +0x0e; count_boundary=the client sign "
+        "extends the byte at application +0x190 and does not clamp it to 8; "
+        "consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md;"
+        " evidence_tier=STATIC"
     ),
     "s2c-0183": (
         "retail_client_analysis=FUN_00576320 routes the compact content-member "
@@ -1980,6 +1993,10 @@ CLIENT_SEMANTICS_SPECIAL_NOTES = {
         "prior_label=MapServerOpcode::MassSetItemModifierBegin; "
         "conflict=implementation anchor and packet noun lack a source-owned declaration; "
         "client_evidence=BCS-Y-0581,BCS-Y-0722,BCS-Y-0954"
+        "; queue_boundary=shares the per-actor building batch with item records, and "
+        "its start command clears the current package and defer flag; "
+        "consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md;"
+        " evidence_tier=STATIC"
     ),
     "s2c-0191": (
         "retail_client_analysis=FUN_00576D40 forwards opcode 0x0191 into "
@@ -1995,6 +2012,10 @@ CLIENT_SEMANTICS_SPECIAL_NOTES = {
         "prior_label=MapServerOpcode::MassSetItemModifierEnd; "
         "conflict=implementation anchor and packet noun lack a source-owned declaration; "
         "client_evidence=BCS-Y-0583,BCS-Y-0723,BCS-Y-0955"
+        "; queue_boundary=ends the per-actor building batch, including any open item "
+        "records for that actor; "
+        "consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md;"
+        " evidence_tier=STATIC"
     ),
     "s2c-0190": (
         "retail_client_analysis=FUN_00576CD0 forwards opcode 0x0190 through "
