@@ -2685,12 +2685,17 @@ def apply_low_pair_staging_contract(top: dict) -> int:
             "retail_client_analysis="
             + contract
             + "; staging=local u32/u8 pair supplied to FUN_0081F090; "
-            "queue_owner=case-entry EDI+0x17810, absolute owner binding unproved; "
-            "construction_and_growth_helpers=uninspected; pair_meanings_and_actor_effects=unproved; "
-            "sequence_0007=outside this proof; client_contract=" + evidence
+            "queue_owner=RaptureElementContainer+0x17810; "
+            "pair_meanings=u32 element keys to keep and u8 shadow flag, consumed by 0x0007; "
+            "server_key_policy=unestablished; client_contract=" + evidence
         )
+        current = row.get("notes", "")
+        marker = "client_contract=" + evidence
+        if current.startswith("retail_client_analysis=case_") and marker in current:
+            row["notes"] = managed_notes + current.split(marker, 1)[1]
+            continue
         row["notes"], status = swap_managed_prefix(
-            row.get("notes", ""), prior_notes[opcode], managed_notes
+            current, prior_notes[opcode], managed_notes
         )
         if status == "mismatch":
             raise ValueError(
@@ -2877,22 +2882,25 @@ def apply_retained_contracts(top: dict) -> int:
             "FUN_004B5F50",
             "30 rows of stride 80; count at application+0x960; total at +0x964; minimum read extent 2408, not an observed size",
         ),
-        0x01C8: ("FUN_004C9BB0", "dispatch binding only; field layout unresolved"),
+        0x01C8: (
+            "FUN_004C9BB0",
+            "recruitment details reply; status byte at application+0x1e0",
+        ),
         0x01DA: (
             "FUN_004B6250",
-            "dispatch binding only; commerce field semantics unresolved",
+            "item price view begin reply",
         ),
         0x01DB: (
             "FUN_004B6270",
-            "dispatch binding only; commerce field semantics unresolved",
+            "item price view row reply",
         ),
         0x01DC: (
             "FUN_004B6290",
-            "dispatch binding only; commerce field semantics unresolved",
+            "item price view end reply",
         ),
         0x01DD: (
             "FUN_004B62C0",
-            "dispatch binding only; commerce field semantics unresolved",
+            "item history row reply with flags",
         ),
         0x01DF: (
             "FUN_004C77B0",
@@ -3405,6 +3413,291 @@ def reconcile_pcap_notes(top: dict) -> tuple[int, int, int]:
     return stale_removed, ambiguity_added, ambiguity_removed
 
 
+LAYOUT_MARKER = "; layout_contract="
+LAYOUT_COMMIT = "b17a8e6f6f8fabd6d77c667be17bf1675a010117"
+_CLUSTER_ROLE = (
+    "likely_role=Map action-system request (0x01C3-0x01DF cluster: combat/skill/action "
+    "use; specific role TBD via pcap correlation)"
+)
+_CLUSTER_MEMBER = (
+    "24-emitter 0x01C3..0x01DF action-system traffic cluster.",
+    "24-emitter 0x01C3..0x01DF cluster.",
+)
+
+
+def _cluster_fixes(role: str) -> list[tuple[str, str]]:
+    return [(_CLUSTER_ROLE, f"client_role={role}"), _CLUSTER_MEMBER]
+
+
+# (bucket, opcode): (page#anchor, field text, [(superseded fragment, replacement)])
+LAYOUT_CONTRACTS = {
+    ("MapServerbound", 0x0130): (
+        "client-update-requests.md#0x0130-group-request",
+        "u32 actor id at +0x00, u32 group type at +0x04 (name INFERRED), u32 group id "
+        "low at +0x08 and high at +0x0c, zero when asked by type alone",
+        [
+            (
+                "application 16 bytes in four unnamed u32 fields.",
+                "application 16 bytes in four u32 fields.",
+            ),
+            (
+                "Group policy and field nouns remain unresolved.",
+                "Group policy remains unresolved.",
+            ),
+        ],
+    ),
+    ("MapServerbound", 0x0131): (
+        "client-update-requests.md#0x0131-item-package-request",
+        "u32 owner actor id at +0x00, u8 zero-based item package at +0x04, "
+        "+0x05..+0x07 unwritten",
+        [],
+    ),
+    ("MapServerbound", 0x0132): (
+        "client-update-requests.md#0x0132-item-work-request",
+        "u32 owner actor id at +0x00, u16 item slot at +0x04, u8 item package key at "
+        "+0x06, +0x07 unwritten; equality with item package record codes is INFERRED",
+        [],
+    ),
+    ("MapServerbound", 0x0133): (
+        "client-update-requests.md#0x0133-group-work-request",
+        "u32 group id low at +0x00 and high at +0x04, char[32] work target at +0x08; "
+        "the group id join to the 0x017c header is MEASURED in 269 of 270 requests",
+        [("unresolved caller-word semantics", "a group id in the caller words")],
+    ),
+    ("MapServerbound", 0x01C3): (
+        "recruitment-request-reply-contract.md#0x01c3-posting",
+        "u32 purpose at +0x000, place at +0x004, GL name at +0x008, four 12-byte "
+        "groups at +0x00c (u32 category, u32 class or job, u8 rank from, u8 rank to, "
+        "u8 people, u8 zero), comment[384] at +0x03c, +0x1bc unwritten",
+        [
+            (
+                "Individual field meanings, server listing policy",
+                "Server listing policy",
+            )
+        ],
+    ),
+    ("MapServerbound", 0x01C4): (
+        "recruitment-request-reply-contract.md#0x01c4-withdraw",
+        "recruitment withdraw: u32 zero at +0x00, +0x04..+0x07 unwritten",
+        [
+            (
+                "Bounded recruitment listing-view/browse context",
+                "Own recruitment withdraw from the View window",
+            ),
+        ],
+    ),
+    ("MapServerbound", 0x01C5): (
+        "recruitment-request-reply-contract.md#0x01c5-own-recruitment-query",
+        "own-recruitment query: u32 zero at +0x00, +0x04..+0x07 unwritten",
+        [
+            (
+                "Bounded recruitment edit-mode toggle context",
+                "Own recruitment query",
+            ),
+            (
+                "The complete edit operation, zero meaning and server policy are "
+                "unresolved",
+                "Server policy is unresolved",
+            ),
+        ],
+    ),
+    ("MapServerbound", 0x01C6): (
+        "recruitment-request-reply-contract.md#0x01c6-accept",
+        "u32[3] result row +0x00..+0x0b at +0x00, +0x0c unwritten, u32[2] result row "
+        "+0x10..+0x17 at +0x10",
+        [],
+    ),
+    ("MapServerbound", 0x01C7): (
+        "recruitment-request-reply-contract.md#0x01c7-search",
+        "u32 purpose at +0x00, place at +0x04, skill category at +0x08, class or job "
+        "at +0x0c, u8 level at +0x10, u8 skill selector mode at +0x11, name char[32] "
+        "at +0x12, +0x32..+0x37 unwritten",
+        [],
+    ),
+    ("MapServerbound", 0x01C8): (
+        "recruitment-request-reply-contract.md#0x01c8-details",
+        "recruitment details request: two u32 key words at +0x00 and +0x04, not sent "
+        "when both are zero",
+        [
+            (
+                "Retained detailed sources disagree between recruitment-details and "
+                "cancellation/leave/withdraw roles. The current structs "
+                "method.c463Limits/c467Limits defers a detailed model. Caller action, "
+                "argument identities and the exact operation remain unresolved.",
+                "The client sends it to read recruitment details. The meaning of the "
+                "key words is unresolved.",
+            ),
+        ],
+    ),
+    ("MapServerbound", 0x01D7): (
+        "item-search-exchange.md#0x01d7-request-and-0x01e1-reply",
+        "u32 selected item id at +0x00, +0x04..+0x07 unwritten",
+        [_CLUSTER_MEMBER],
+    ),
+    ("MapServerbound", 0x01D8): (
+        "item-search-exchange.md#item-list-0x01d8-and-0x01df-requests",
+        "item list request: u32 category selector at +0x00, four u32 values at "
+        "+0x04..+0x13 with unestablished meanings, +0x14..+0x17 unwritten",
+        [_CLUSTER_MEMBER],
+    ),
+    ("MapServerbound", 0x01D9): (
+        "item-search-exchange.md#price-view-0x01d9-request",
+        "price view request: u32 category selector at +0x00, u32 list element value at "
+        "+0x04, u32 item id at +0x08, +0x0c..+0x0f unwritten",
+        _cluster_fixes("item price view request"),
+    ),
+    ("MapServerbound", 0x01DA): (
+        "item-search-exchange.md#history-0x01da-request-and-0x01dd-reply",
+        "history request: u32 category selector at +0x00, u32 list element value at "
+        "+0x04, u32 item id at +0x08, two zero u16 at +0x0c",
+        _cluster_fixes("item history request"),
+    ),
+    ("MapServerbound", 0x01DB): (
+        "item-search-exchange.md#0x01db-request-and-0x01de-reply",
+        "u32 zero at +0x00, +0x04 unwritten; shared search operation record, answered "
+        "by 0x01de; player search profile role is not established",
+        [("Neutral ItemSearch marketplace context", "Shared search operation context")],
+    ),
+    ("MapServerbound", 0x01DE): (
+        "item-search-exchange.md#direct-purchase-0x01de-request",
+        "24 bytes of price row +0x00..+0x17 at +0x00, u32 quantity at +0x18, u8 row "
+        "+0x18 and +0x19 at +0x1c, u16 row +0x1a at +0x1e, char[32] seller name at +0x20",
+        [],
+    ),
+    ("MapServerbound", 0x01DF): (
+        "item-search-exchange.md#0x01df-payload",
+        "item list text request: u32 category selector at +0x00, char[256] text at "
+        "+0x18; the sender applies no bound against 256",
+        [],
+    ),
+    ("MapClientbound", 0x0007): (
+        "low-opcode-pair-staging.md#the-0x0007-sweep",
+        "no application byte read; deletes elements whose keys are not staged by "
+        "0x0008..0x000b, apart from the client guards, then empties the staged vector",
+        [],
+    ),
+    ("MapClientbound", 0x000F): (
+        "low-opcode-pair-staging.md#map-0x000f-consumers",
+        "CharaElement copies application +0x00..+0x10 to a buffer and does not read "
+        "+0x11..+0x17; no consumer of the stored bytes is established",
+        [],
+    ),
+    ("MapClientbound", 0x01C3): (
+        "recruitment-request-reply-contract.md#result-bytes-and-text-ids",
+        "u8 result at +0x00; 1 emits text 0x0b87, other values emit 0x0b88",
+        [],
+    ),
+    ("MapClientbound", 0x01C4): (
+        "recruitment-request-reply-contract.md#result-bytes-and-text-ids",
+        "u8 result at +0x00; 1 emits text 0x0b89, other values emit 0x0b8a",
+        [],
+    ),
+    ("MapClientbound", 0x01C5): (
+        "recruitment-request-reply-contract.md#0x01c5-own-recruitment-query",
+        "u32 key words at +0x00 and +0x04, u32 at +0x08 with no located reader, u8 mode "
+        "at +0x0c, u8 at +0x0d which must equal 1 or the stored fields are zeroed",
+        [],
+    ),
+    ("MapClientbound", 0x01C6): (
+        "recruitment-request-reply-contract.md#0x01c6-accept",
+        "u8 result at +0x00; 1 is success and only 0 emits text 0x0b8d",
+        [],
+    ),
+    ("MapClientbound", 0x01C7): (
+        "recruitment-request-reply-contract.md#0x01c7-result-list",
+        "row +0x00/+0x04 key words, +0x18 purpose, +0x1c place, +0x20 category, +0x24 "
+        "class or job, +0x28 requested, +0x29 current, +0x2a name[32]; more than 30 "
+        "rows overruns the client cache",
+        [],
+    ),
+    ("MapClientbound", 0x01C8): (
+        "recruitment-request-reply-contract.md#0x01c8-details",
+        "u32 purpose at +0x000, place +0x004, GL name +0x008, remaining seconds +0x00c "
+        "(INFERRED), four 12-byte groups at +0x010, NUL-terminated comment[384] at "
+        "+0x040, name[32] at +0x1c0, u8 status at +0x1e0 where only 1 stores details",
+        [],
+    ),
+    ("MapClientbound", 0x01D7): (
+        "item-search-exchange.md#item-list-replies-0x01d7-0x01d8-0x01d9",
+        "item list begin; no payload read",
+        [],
+    ),
+    ("MapClientbound", 0x01D8): (
+        "item-search-exchange.md#item-list-replies-0x01d7-0x01d8-0x01d9",
+        "item list rows: u32 count at +0x000, u32 item id[64] at +0x004, u32 second "
+        "value[64] at +0x104; the count is not clamped",
+        [],
+    ),
+    ("MapClientbound", 0x01D9): (
+        "item-search-exchange.md#item-list-replies-0x01d7-0x01d8-0x01d9",
+        "item list end; no payload read",
+        [],
+    ),
+    ("MapClientbound", 0x01DA): (
+        "item-search-exchange.md#price-view-replies-0x01da-0x01db-0x01dc",
+        "price view begin; only u32 at +0x10 is read, 1 clears the no-rows flag",
+        [],
+    ),
+    ("MapClientbound", 0x01DB): (
+        "item-search-exchange.md#price-view-replies-0x01da-0x01db-0x01dc",
+        "price view rows: u32 count at +0x0c, 0x80-byte rows at +0x10; the client "
+        "cache holds 20 rows with no bound check",
+        [],
+    ),
+    ("MapClientbound", 0x01DC): (
+        "item-search-exchange.md#price-view-replies-0x01da-0x01db-0x01dc",
+        "price view end; no payload read",
+        [],
+    ),
+    ("MapClientbound", 0x01DD): (
+        "item-search-exchange.md#history-0x01da-request-and-0x01dd-reply",
+        "history rows: s8 count at +0x0c, u16 flags at +0x0e where bits 1 and 2 end "
+        "the stream, 0x50-byte rows at +0x10, at most 20 kept",
+        [],
+    ),
+    ("MapClientbound", 0x01DE): (
+        "item-search-exchange.md#0x01db-request-and-0x01de-reply",
+        "reply to the 0x01db request: copies 0x224 bytes from +0x008; +0x00..+0x07 "
+        "unread; reader of the copy is not established",
+        [],
+    ),
+    ("MapClientbound", 0x01E1): (
+        "item-search-exchange.md#0x01d7-request-and-0x01e1-reply",
+        "no payload read; dismissing the item search forms is interpretation",
+        [],
+    ),
+}
+
+
+def restore_layout_fragments(bucket: str, entry: dict) -> None:
+    """Return a row to producer-owned text before the other passes run."""
+    notes = entry.get("notes", "").split(LAYOUT_MARKER, 1)[0]
+    contract = LAYOUT_CONTRACTS.get((bucket, entry["opcode"]))
+    for old, new in contract[2] if contract else ():
+        notes = notes.replace(new, old)
+    entry["notes"] = notes
+
+
+def apply_layout_contracts(top: dict) -> int:
+    """Attach application layouts and replace superseded role labels."""
+    for (bucket, opcode), (page, fields, fixes) in LAYOUT_CONTRACTS.items():
+        rows = [r for r in top["lists"][bucket] if r["opcode"] == opcode]
+        if len(rows) != 1:
+            raise ValueError(f"layout contract requires one {bucket} 0x{opcode:04x}")
+        notes = rows[0].get("notes", "")
+        for old, new in fixes:
+            if old not in notes:
+                raise ValueError(
+                    f"layout contract fragment missing for {bucket} 0x{opcode:04x}"
+                )
+            notes = notes.replace(old, new)
+        rows[0]["notes"] = (
+            f"{notes}{LAYOUT_MARKER}{fields}; layout_evidence=xivl-decomp@"
+            f"{LAYOUT_COMMIT}:docs/net/{page}; evidence_tier=STATIC"
+        )
+    return len(LAYOUT_CONTRACTS)
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -3415,8 +3708,9 @@ def main() -> int:
     scrubbed = 0
     localized = 0
     removed_external = 0
-    for entries in top["lists"].values():
+    for bucket, entries in top["lists"].items():
         for entry in entries:
+            restore_layout_fragments(bucket, entry)
             # Remove the generated contract suffix before other producers append
             # their evidence tokens; otherwise the next pass would discard them.
             entry["notes"] = entry.get("notes", "").split("; retained_contract=", 1)[0]
@@ -3727,6 +4021,8 @@ def main() -> int:
     print(f"Removed {stale_removed} stale no-pcap note tokens")
     print(f"Added {ambiguity_added} pcap-ambiguity note tokens")
     print(f"Removed {ambiguity_removed} stale pcap-ambiguity note tokens")
+
+    print(f"Applied {apply_layout_contracts(top)} client layout contracts")
 
     if warned:
         print(
