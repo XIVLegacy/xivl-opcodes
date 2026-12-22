@@ -54,7 +54,7 @@
       "status": "closed",
       "supportedLabel": "_0x018D client route with a fixed 0x298-byte application layout and native MapScreenControl presentation",
       "tool": "XIVLegacy Ghidra DumpVAs.java read-only export, canonical retail assembly, and exhaustive sanitized capture reconciliation",
-      "observation": "FUN_004DC690 case 0x018d null-tests RaptureElementContainer+0x4d8, advances the ClientWorkElement pointee by +0x98 for ClientWorkStorage, advances the game-message pointer by +0x10 for the application, calls FUN_00575550, and then calls FUN_0055CF70. The apply function copies application u32 +0x00, +0x04, and +0x08 into storage +0x08, +0x0c, and +0x10; application +0x0c is unread. Sixteen reserved 0x28-byte wire rows begin at application +0x10. For each row, wire +0x00/+0x08/+0x0c u32 and +0x14/+0x18/+0x1c f32 project to the 0x78-byte ClientWorkStorage row at +0x00/+0x08/+0x0c/+0x10/+0x14/+0x18. MOVSX loads the raw count byte at application +0x290 into storage +0x14. There is no rejection, clamp, or truncation: counts above 16 overrun the fixed wire and storage arrays, while raw values 128..255 become enormous unsigned loop bounds after sign extension. This is unsafe client behavior, not a server implementation prescription. The complete 54-capture study admitted 592 fixed 696-byte subpackets: 415 carried one row and 177 carried two, for 769 rows and zero size, shape, capacity, or reserved-tail exclusions. The first row is application +0x10, game-message +0x20, and subpacket +0x30; prior +0x0c and +0x20 claims respectively packed after only the three consumed header dwords and used the game-message base. The first outward consumer is native MapScreenControl UI property presentation at FUN_00671400. It converts projected wire +0x14 and +0x1c binary32 values with CVTTSS2SI to X:Int and Z:Int; projected wire +0x18 is not read there. Wire +0x00 is the primary tagged-referent selector, +0x08 is fallback only after signed -1, and +0x0c is eligibility-only; none receives a semantic field noun. The resolved Utf8String minus every literal !!! becomes Text:String, and matched referent +0x00 becomes Layout:Int. MapMarkerParty is supplied as a Template:String value, not a native class or canonical packet name. Static marker resources exist, but no runtime edge joins them to 0x018D. This establishes only the client route, stable numeric layout, and presentation classification, not field nouns, coordinate system, marker identity, party policy, permissions, causality, creation trigger, update cadence, or server behavior.",
+      "observation": "FUN_004DC690 case 0x018d null-tests RaptureElementContainer+0x4d8, advances the ClientWorkElement pointee by +0x98 for ClientWorkStorage, advances the game-message pointer by +0x10 for the application, calls FUN_00575550, and then calls FUN_0055CF70. The apply function copies application u32 +0x00, +0x04, and +0x08 into storage +0x08, +0x0c, and +0x10; application +0x0c is unread. Sixteen reserved 0x28-byte wire rows begin at application +0x10. For each row, wire +0x00/+0x08/+0x0c u32 and +0x14/+0x18/+0x1c f32 project to the 0x78-byte ClientWorkStorage row at +0x00/+0x08/+0x0c/+0x10/+0x14/+0x18. MOVSX loads the raw count byte at application +0x290 into storage +0x14. There is no rejection, clamp, or truncation: counts above 16 overrun the fixed wire and storage arrays, while raw values 128..255 become enormous unsigned loop bounds after sign extension. This is unsafe client behavior, not a server implementation prescription. The complete 54-capture study admitted 592 fixed 696-byte subpackets: 415 carried one row and 177 carried two, for 769 rows and zero size, shape, capacity, or reserved-tail exclusions. The first row is application +0x10, game-message +0x20, and subpacket +0x30; prior +0x0c and +0x20 claims respectively packed after only the three consumed header dwords and used the game-message base. The first outward consumer is native MapScreenControl UI property presentation at FUN_00671400. It converts projected wire +0x14 and +0x1c binary32 values with CVTTSS2SI to X:Int and Z:Int; projected wire +0x18 is not read there. Wire +0x00 is the primary tagged-referent selector, +0x08 is fallback only after signed -1, and +0x0c is eligibility-only; this projection alone gives none a semantic field noun. The resolved Utf8String minus every literal !!! becomes Text:String, and matched referent +0x00 becomes Layout:Int. MapMarkerParty is supplied as a Template:String value, not a native class or canonical packet name. Static marker resources exist, but no runtime edge joins them to 0x018D. This establishes only the client route, stable numeric layout, and presentation classification, not field nouns, coordinate system, marker identity, party policy, permissions, causality, creation trigger, update cadence, or server behavior. The record lookup is a group member lookup: wire +0x00 is a member actor id, +0x08 a fallback member actor id, Text the member name and Layout the member layout id. Record +0x0c stays unnamed.",
       "sourceRefs": [
         "xivl-decomp:asm/ffxivgame/000dc690_FUN_004dc690.s#0x004DD167-0x004DD1C0",
         "xivl-decomp:asm/ffxivgame/0015cf70_FUN_0055cf70.s",
@@ -66,7 +66,8 @@
         "xivl-captures:studies/party-marker-018d-chronology/derived/verdicts.md",
         "xivl-captures:studies/party-marker-018d-chronology/derived/field-verdicts.md",
         "xivl-client-data:manifests/map_marker_resources.json",
-        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x004DC690,0x00575550,0x0055CF70;run=s2c-018d-wire-layout"
+        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x004DC690,0x00575550,0x0055CF70;run=s2c-018d-wire-layout",
+        "xivl-decomp:docs/net/s2c-018d-client-consumer.md#member-lookup-behind-text-and-layout"
       ]
     },
     {
@@ -242,13 +243,14 @@
       "status": "closed",
       "supportedLabel": "Eight-entry content-member update with 0x0c-byte records",
       "tool": "XIVLegacy Ghidra DumpFunctionDecomp.java",
-      "observation": "The owner-offset 0x18 thunk reaches FUN_006C3100. After the eight-byte game-message preamble, the 0x78-byte application payload carries location and sequence u64 values, eight compact 0x0c-byte content-member records at application offset 0x10, and a low-byte count at application offset 0x70. The full subpacket is 0x98 bytes. Client and capture evidence establish only the positional layout, not server behavior or member-field semantics.",
+      "observation": "The owner-offset 0x18 thunk reaches FUN_006C3100. After the eight-byte game-message preamble, the 0x78-byte application payload carries location and sequence u64 values, eight compact 0x0c-byte content-member records at application offset 0x10, and a low-byte count at application offset 0x70. The full subpacket is 0x98 bytes. Client and capture evidence establish only the positional layout, not server behavior or member-field semantics. Each row is a member actor id, a layout id and a flag byte at +0x08. The appended entry count must equal the group header count before the group is ready.",
       "sourceRefs": [
         "xivl-client-structs:manifests/symbols.json#BCS-Y-0571",
         "xivl-client-structs:manifests/unmapped_payload_decoding.json#s2c_0x0183",
         "xivl-client-structs:manifests/director_group_wire_identity.json#layouts.0x0183",
         "xivl-captures:studies/director-wire-identity/derived/verdicts.md#offset-cross-check",
-        "xivl-captures:studies/director-wire-identity/derived/group-members.csv#opcode=0x0183"
+        "xivl-captures:studies/director-wire-identity/derived/group-members.csv#opcode=0x0183",
+        "xivl-decomp:docs/net/content-group-member-rows.md"
       ]
     },
     {
@@ -260,12 +262,13 @@
       "status": "closed",
       "supportedLabel": "Sixteen keyed 0x0c-byte records gated by active state",
       "tool": "XIVLegacy Ghidra DecompileToText.java",
-      "observation": "The thunk reaches FUN_006C3150, which reads three u32 key fields at payload offsets 0, 8, and 0x0c and passes sixteen records from offset 0x10 only when no active-state object exists or its offset-8 flag is zero. FUN_006C1C00 advances by 0x0c, reads u32 fields at record offsets 0 and 4 plus a u8 flag at offset 8, resolves the keyed target through FUN_006D04A0, and delivers each record through virtual slot 0x40; no string field is read.",
+      "observation": "The thunk reaches FUN_006C3150, which reads three u32 key fields at payload offsets 0, 8, and 0x0c and passes sixteen records from offset 0x10 only when no active-state object exists or its offset-8 flag is zero. FUN_006C1C00 advances by 0x0c, reads u32 fields at record offsets 0 and 4 plus a u8 flag at offset 8, resolves the keyed target through FUN_006D04A0, and delivers each record through virtual slot 0x40; no string field is read. Each row is a member actor id, a layout id and a flag byte at +0x08. The appended entry count must equal the group header count before the group is ready.",
       "sourceRefs": [
         "xivl-client-structs:manifests/symbols.json#BCS-Y-0572",
         "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x00576330,0x006C3150;run=opcode-semantics-s2c-0180-0188-body-2",
         "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006C1C00;run=opcode-semantics-s2c-0180-0188-helpers",
-        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006D04A0;run=opcode-semantics-s2c-0180-0188-deep-helpers"
+        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006D04A0;run=opcode-semantics-s2c-0180-0188-deep-helpers",
+        "xivl-decomp:docs/net/content-group-member-rows.md"
       ]
     },
     {
@@ -277,12 +280,13 @@
       "status": "closed",
       "supportedLabel": "Thirty-two keyed 0x0c-byte records gated by active state",
       "tool": "XIVLegacy Ghidra DecompileToText.java",
-      "observation": "The thunk reaches FUN_006C31A0, which reads three u32 key fields at payload offsets 0, 8, and 0x0c and passes thirty-two records from offset 0x10 only when no active-state object exists or its offset-8 flag is zero. FUN_006C1C00 advances by 0x0c, reads u32 fields at record offsets 0 and 4 plus a u8 flag at offset 8, resolves the keyed target through FUN_006D04A0, and delivers each record through virtual slot 0x40; no string field is read.",
+      "observation": "The thunk reaches FUN_006C31A0, which reads three u32 key fields at payload offsets 0, 8, and 0x0c and passes thirty-two records from offset 0x10 only when no active-state object exists or its offset-8 flag is zero. FUN_006C1C00 advances by 0x0c, reads u32 fields at record offsets 0 and 4 plus a u8 flag at offset 8, resolves the keyed target through FUN_006D04A0, and delivers each record through virtual slot 0x40; no string field is read. Each row is a member actor id, a layout id and a flag byte at +0x08. The appended entry count must equal the group header count before the group is ready.",
       "sourceRefs": [
         "xivl-client-structs:manifests/symbols.json#BCS-Y-0573",
         "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x00576340,0x006C31A0;run=opcode-semantics-s2c-0180-0188-body-2",
         "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006C1C00;run=opcode-semantics-s2c-0180-0188-helpers",
-        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006D04A0;run=opcode-semantics-s2c-0180-0188-deep-helpers"
+        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006D04A0;run=opcode-semantics-s2c-0180-0188-deep-helpers",
+        "xivl-decomp:docs/net/content-group-member-rows.md"
       ]
     },
     {
@@ -294,12 +298,13 @@
       "status": "closed",
       "supportedLabel": "Sixty-four keyed 0x0c-byte records gated by active state",
       "tool": "XIVLegacy Ghidra DecompileToText.java",
-      "observation": "The thunk reaches FUN_006C31F0, which reads three u32 key fields at payload offsets 0, 8, and 0x0c and passes sixty-four records from offset 0x10 only when no active-state object exists or its offset-8 flag is zero. FUN_006C1C00 advances by 0x0c, reads u32 fields at record offsets 0 and 4 plus a u8 flag at offset 8, resolves the keyed target through FUN_006D04A0, and delivers each record through virtual slot 0x40; no string field is read.",
+      "observation": "The thunk reaches FUN_006C31F0, which reads three u32 key fields at payload offsets 0, 8, and 0x0c and passes sixty-four records from offset 0x10 only when no active-state object exists or its offset-8 flag is zero. FUN_006C1C00 advances by 0x0c, reads u32 fields at record offsets 0 and 4 plus a u8 flag at offset 8, resolves the keyed target through FUN_006D04A0, and delivers each record through virtual slot 0x40; no string field is read. Each row is a member actor id, a layout id and a flag byte at +0x08. The appended entry count must equal the group header count before the group is ready.",
       "sourceRefs": [
         "xivl-client-structs:manifests/symbols.json#BCS-Y-0574",
         "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x00576350,0x006C31F0;run=opcode-semantics-s2c-0180-0188-body-2",
         "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006C1C00;run=opcode-semantics-s2c-0180-0188-helpers",
-        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006D04A0;run=opcode-semantics-s2c-0180-0188-deep-helpers"
+        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;va=0x006D04A0;run=opcode-semantics-s2c-0180-0188-deep-helpers",
+        "xivl-decomp:docs/net/content-group-member-rows.md"
       ]
     },
     {
@@ -366,7 +371,7 @@
       "status": "closed",
       "supportedLabel": "SetOccupancyGroupPacket client route with a 0x40-byte application payload",
       "tool": "XIVLegacy Ghidra DumpVAs.java and capture payload analysis",
-      "observation": "The central dispatcher routes opcode 0x0187 through FUN_00576390, FUN_006C8340, and FUN_006C6B20 into the client Group/SharedWork property-update path. The 0x40-byte application payload contains an opaque 16-byte group header, two occupancy-work u32 values at offset 0x10, a localized-name u32 at 0x18, and a 36-byte occupancy name at 0x1c. All 33 retained subpackets are 96 bytes across 13 captures. This establishes the client-side occupancy-group route and layout, not a server implementation declaration or behavior.",
+      "observation": "The central dispatcher routes opcode 0x0187 through FUN_00576390, FUN_006C8340, and FUN_006C6B20 into the client Group/SharedWork property-update path. The 0x40-byte application payload contains a u64 group id at offset 0x00, eight bytes unread on this route, the u64 occupying group id at offset 0x10, a localized-name u32 at 0x18, and a 36-byte occupancy name at 0x1c. All 33 retained subpackets are 96 bytes across 13 captures. This establishes the client-side occupancy-group route and layout, not a server implementation declaration or behavior.",
       "sourceRefs": [
         "xivl-client-structs:manifests/symbols.json#BCS-Y-0575",
         "xivl-client-structs:manifests/unmapped_payload_decoding.json#s2c_0x0187",
@@ -374,7 +379,8 @@
         "xivl-client-structs:manifests/party_subsystem.json#0x0187",
         "xivl-captures:derived/payload_layouts.json#s2c.0x0187",
         "xivl-captures:derived/payload_samples.json#s2c.0x0187",
-        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x004DD13D,0x00576390,0x006C8340,0x006C6B20;run=opcode-semantics-s2c-0187"
+        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x004DD13D,0x00576390,0x006C8340,0x006C6B20;run=opcode-semantics-s2c-0187",
+        "xivl-decomp:docs/net/group-occupancy-apply.md"
       ]
     },
     {
@@ -386,7 +392,7 @@
       "status": "closed",
       "supportedLabel": "SetGroupLayoutIDPacket client route with a 0x38-byte application payload",
       "tool": "XIVLegacy Ghidra DumpFunctionDecomp.java and capture payload analysis",
-      "observation": "The central dispatcher routes opcode 0x018b through FUN_005763A0, FUN_006C5DF0, and FUN_006C5240 into the client Group/SharedWork layout path. The 0x38-byte application payload contains an opaque 8-byte group header, a group-handle u32 at +0x08, localized-name u32 at +0x0c, signed layout-id dword at +0x10, an unresolved layout-kind byte at +0x14, an unresolved reserved byte at +0x15, and a 34-byte layout name at +0x16. All 31 retained subpackets are 88 bytes across 13 captures. This establishes the client-side group-layout route and shape, not a server implementation declaration or behavior.",
+      "observation": "The central dispatcher routes opcode 0x018b through FUN_005763A0, FUN_006C5DF0, and FUN_006C5240 into the client Group/SharedWork layout path. The 0x38-byte application payload contains a u64 group id at +0x00, a member actor id u32 at +0x08 (INFERRED), localized-name u32 at +0x0c, signed layout-id dword at +0x10, a name descriptor byte at +0x14, a byte at +0x15 that the builder does not read, and a 34-byte layout name at +0x16. All 31 retained subpackets are 88 bytes across 13 captures. This establishes the client-side group-layout route and shape, not a server implementation declaration or behavior.",
       "sourceRefs": [
         "xivl-client-structs:manifests/symbols.json#BCS-Y-0579",
         "xivl-client-structs:manifests/unmapped_payload_decoding.json#s2c_0x018b",
@@ -394,7 +400,8 @@
         "xivl-client-structs:manifests/party_subsystem.json#0x018B",
         "xivl-captures:derived/payload_layouts.json#s2c.0x018b",
         "xivl-captures:derived/payload_samples.json#s2c.0x018b",
-        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x004DD15D,0x005763A0,0x006C5DF0,0x006C5240;run=opcode-semantics-s2c-018b"
+        "retail:ffxivgame.exe#sha256=9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9;vas=0x004DD15D,0x005763A0,0x006C5DF0,0x006C5240;run=opcode-semantics-s2c-018b",
+        "xivl-decomp:docs/net/group-layout-apply.md"
       ]
     },
     {
@@ -724,12 +731,14 @@
       "status": "closed",
       "supportedLabel": "Group header with observational groupTypeId at application offset 0x30",
       "tool": "XIVLegacy client-layout and retail-capture reconciliation",
-      "observation": "The client route reads a 0x78-byte application payload inside a 0x98-byte subpacket and treats the u32 at application offset 0x30 as a positional group-type identifier. Across 361 retained headers, the observed values are 10001 in 14 rows, 10002 in 265, 30001 in 65, 30006 in 4, 50001 in 2, and 80001 in 11. All 65 rows carrying 30001 occur in party_battle_leve.pcapng. These values are observations only and are not mapped to group-kind semantics.",
+      "observation": "The client route reads a 0x78-byte application payload inside a 0x98-byte subpacket and treats the u32 at application offset 0x30 as a positional group-type identifier. Across 361 retained headers, the observed values are 10001 in 14 rows, 10002 in 265, 30001 in 65, 30006 in 4, 50001 in 2, and 80001 in 11. All 65 rows carrying 30001 occur in party_battle_leve.pcapng. These values are observations only and are not mapped to group-kind semantics. Application +0x38 holds the group occupancy pair stored at record +0x68 and +0x6c. The u16 at application +0x74 is the member entry count required for readiness.",
       "sourceRefs": [
         "xivl-client-structs:manifests/director_group_wire_identity.json#layouts.0x017C",
         "xivl-captures:studies/director-wire-identity/derived/verdicts.md#director-wire-identity-verdicts",
         "xivl-captures:studies/director-wire-identity/derived/accounting.json#group_type_candidate_distribution",
-        "xivl-captures:studies/director-wire-identity/derived/group-packets.csv#opcode=0x017C"
+        "xivl-captures:studies/director-wire-identity/derived/group-packets.csv#opcode=0x017C",
+        "xivl-decomp:docs/net/group-occupancy-apply.md",
+        "xivl-decomp:docs/net/content-group-member-rows.md"
       ]
     },
     {
