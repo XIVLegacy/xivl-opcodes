@@ -978,9 +978,9 @@
         "confidence": "confirmed",
         "catalog_entry": "opcodes.json MapClientbound _0x01A2 (added by catalog_extension)",
         "evidence": "cross_reference",
-        "body_shape": "24 bytes / 3x 8-byte sub-records",
-        "dispatch_shape": "6-slot vtable with factory at slot1 + queue + deferred UI dispatch at slot5 (FUN_0x6f9520)",
-        "notes": "Identified through client-decomp cross-reference. The receiver is JobQuestCompleteTriple. The 24-byte / 3x8-byte sub-record body shape (per slot1 decomp) corresponds to 3 paired u32 fields per sub-record - likely 3 job-quest-completion banners batched into one packet. The prior candidate mapping to 0x00E3 SetActorQuestGraphic (24B body size match) is now SUPERSEDED by the receiver binding; SetActorQuestGraphic is a different mechanism. This entry has no LuaActorImpl::vftable wrapper (`table-only pointer dispatch`); reachability via the receiver-registration table rather than a vtable slot.",
+        "body_shape": "24 bytes: u32, i32, i8, 8 x i8, 7 unread bytes",
+        "dispatch_shape": "element slot 9, LuaActorImpl slot 78, 6-slot receiver, staged presenter installed by slot 5 (0x006F9520)",
+        "notes": "The receiver is JobQuestCompleteTriple. It installs one staged presenter that raises three timed quest callbacks. Reached from the element opcode switch through LuaActorImpl vftable slot 78. See xivl-decomp:docs/event/job-quest-triple-receiver.md.",
         "prior_mapping": {
           "opcode": "0x00e3",
           "confidence": "candidate",

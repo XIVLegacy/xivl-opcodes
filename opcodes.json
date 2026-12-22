@@ -5197,7 +5197,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "decomp_source=cross_reference; client_receiver=JobQuestCompleteTripleReceiver (no_wrapper - reachable only via LuaActorImpl::vftable table-only dispatch per MDI-028); role=server-to-client trigger to fire the onJobQuestComplete callback series for a given quest id, showing the completed-job window with rewards and fanfare; used on completion of quests that involve no NPC interaction; an invalid quest id can crash the client; body: first 4 bytes uint32 questId, remainder undecoded; slot1_fn=FUN_0089d350 (factory: alloc 0x20 via FUN_009d1b35, dispatch to FUN_0089d270 sub-receiver with param_1+8 body offset); no_reference_path; no_reference_source; no_pcap_evidence (catalog_extension)",
+          "notes": "decomp_source=retail_client; client_receiver=JobQuestCompleteTripleReceiver (element slot 9 case 0x0058D612 calls LuaActorImpl slot 78 at 0x0076C690); role=staged job quest completion presentation raising onJobQuestComplete First, Second and Third on a quest actor; body: 24 bytes, u32 quest actor reference at +0x00, i32 Third argument a at +0x04, i8 Third argument b at +0x08, eight i8 item arguments at +0x09..+0x10, +0x11..+0x17 copied and not read by the presenter; static evidence in xivl-decomp:docs/event/job-quest-triple-receiver.md; no_pcap_evidence (catalog_extension)",
           "retail_class_name": "Application::Lua::Script::Client::Command::Network::JobQuestCompleteTripleReceiver"
         },
         {
