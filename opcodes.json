@@ -783,7 +783,7 @@
             56
           ],
           "confidence": "implemented",
-          "notes": "retail_client_analysis=FUN_004E20A0 periodic construction sends through 0x004E24E7 -> FUN_004DD660 -> FUN_004E0240 -> FUN_00DAE010; application_extent=24 bytes after the 16-byte game-message prefix, within a 56-byte subpacket; field_map=u32 timeGetTime result at application+0 followed by 20 explicitly zeroed bytes at application+4; producer_evidence=xivl-decomp:docs/net/periodic-map-0001.md; clock_boundary=the __time64-based send trigger is separate from the four-byte wire clock; trigger_boundary=the path follows the queue drain and does not require that no inbound packet was processed earlier in the invocation; retained_correlation=xivl-captures:derived/request_response_pairs.json reports 3371 numeric c2s 0x0001 events and a 200ms window, with 1288 pairs with s2c 0x0190 (38%), 423 with s2c 0x0137 (13%) and 242 with s2c 0x00d0 (7%); semantic_boundary=overlapping timing correlations do not establish a causal reply, ping/pong identity, server echo, sequence meaning, cadence policy or guaranteed delivery; naming=PingPacket retained as a lookup label without retail semantic confirmation; pcap_observations merged from xivl-client-structs pcap_opcode_evidence.json."
+          "notes": "retail_client_analysis=FUN_004E20A0 periodic construction sends through 0x004E24E7 -> FUN_004DD660 -> FUN_004E0240 -> FUN_00DAE010; application_extent=24 bytes after the 16-byte game-message prefix, within a 56-byte subpacket; field_map=u32 timeGetTime result at application+0 followed by 20 explicitly zeroed bytes at application+4; producer_evidence=xivl-decomp:docs/net/periodic-map-0001.md; clock_boundary=the __time64-based send trigger is separate from the four-byte wire clock; trigger_boundary=the path follows the queue drain and does not require that no inbound packet was processed earlier in the invocation; retained_correlation=xivl-captures:derived/request_response_pairs.json reports 3371 numeric c2s 0x0001 events and a 200ms window, with 1288 pairs with s2c 0x0190 (38%), 423 with s2c 0x0137 (13%) and 242 with s2c 0x00d0 (7%); semantic_boundary=overlapping timing correlations do not establish a causal reply, ping/pong identity, server echo, sequence meaning, cadence policy or guaranteed delivery; naming=PingPacket retained as a lookup label without retail semantic confirmation; pcap_observations merged from xivl-client-structs pcap_opcode_evidence.json.; send_boundary=built at most once per wall-clock second, forwarded only in zone client state 3, and not dependent on any received reply; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/zone-link-keepalive.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x0002Handler",
@@ -1191,7 +1191,7 @@
             72
           ],
           "confidence": "implemented",
-          "notes": "role=client-side Group work emission with a group id in the caller words; producer=FUN_0075E950 copies two supplied u32 values followed by 32 staged bytes and sends through FUN_004D6D30->FUN_004E0240; application_extent=40 bytes after the 16-byte game-message prefix, within a 72-byte subpacket; producer_evidence=xivl-client-structs:manifests/op0133_groupcreated_emitter.json; bounded_caller=a Group ring-drain ADD route reaches the builder through FUN_006C8CF0/FUN_006C72E0; caller_evidence=xivl-client-structs:docs/client-architecture.md#zone-actor-binding-and-lua-class-readiness; field_boundary=the two caller dwords and copied buffer do not establish a universal actor ID, sequence, timestamp, transition mode or property path; retained_correlation=xivl-captures:derived/request_response_pairs.json reports 270 numeric c2s 0x0133 events and a 200ms window, with 180 pairs with s2c 0x0137 (67%), 161 with s2c 0x00cc (60%) and 161 with s2c 0x0134 (60%); causality_boundary=these overlapping timing correlations do not prove that this packet requests handler registration or triggers the later packets; scope_boundary=the cited Group-ADD route bounds one client producer example, while the numeric-c2s correlation product does not independently prove Map attribution for every event; existing World/Map capture-attribution qualifications remain; pcap_observations merged from xivl-client-structs pcap_opcode_evidence.json.; pcap_service_ambiguous=world,map; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/c2s/0x0133; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; layout_contract=u32 group id low at +0x00 and high at +0x04, char[32] work target at +0x08; the group id join to the 0x017c header is MEASURED in 269 of 270 requests; layout_evidence=xivl-decomp@b17a8e6f6f8fabd6d77c667be17bf1675a010117:docs/net/client-update-requests.md#0x0133-group-work-request; evidence_tier=STATIC"
+          "notes": "role=client-side Group work emission with a group id in the caller words; producer=FUN_0075E950 copies two supplied u32 values followed by 32 staged bytes and sends through FUN_004D6D30->FUN_004E0240; application_extent=40 bytes after the 16-byte game-message prefix, within a 72-byte subpacket; producer_evidence=xivl-client-structs:manifests/op0133_groupcreated_emitter.json; bounded_caller=a Group ring-drain ADD route reaches the builder through FUN_006C8CF0/FUN_006C72E0; caller_evidence=xivl-client-structs:docs/client-architecture.md#zone-actor-binding-and-lua-class-readiness; field_boundary=the two caller dwords and copied buffer do not establish a universal actor ID, sequence, timestamp, transition mode or property path; retained_correlation=xivl-captures:derived/request_response_pairs.json reports 270 numeric c2s 0x0133 events and a 200ms window, with 180 pairs with s2c 0x0137 (67%), 161 with s2c 0x00cc (60%) and 161 with s2c 0x0134 (60%); causality_boundary=these overlapping timing correlations do not prove that this packet requests handler registration or triggers the later packets; scope_boundary=the cited Group-ADD route bounds one client producer example, while the numeric-c2s correlation product does not independently prove Map attribution for every event; existing World/Map capture-attribution qualifications remain; pcap_observations merged from xivl-client-structs pcap_opcode_evidence.json.; pcap_service_ambiguous=world,map; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/c2s/0x0133; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; insert_trigger=after a newly inserted group raises _onInit, a nonzero work context entry count sends the group id with /_init; a header that replaces a held group sends none from the apply; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; layout_contract=u32 group id low at +0x00 and high at +0x04, char[32] work target at +0x08; the group id join to the 0x017c header is MEASURED in 269 of 270 requests; layout_evidence=xivl-decomp@b17a8e6f6f8fabd6d77c667be17bf1675a010117:docs/net/client-update-requests.md#0x0133-group-work-request; evidence_tier=STATIC"
         },
         {
           "name": "AchievementRateRequestPacket",
@@ -1739,7 +1739,7 @@
             64
           ],
           "confidence": "implemented",
-          "notes": "login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x0001; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62"
+          "notes": "login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x0001; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; pong_tail=u32 echoed millisecond time at application +0x00 feeds the client latency word, and u32 at +0x04 when 333 or more has its low 16 bits stored as the minimum zone channel send spacing in milliseconds, where a stored zero disables the gate; no timer found depends on a reply; retail server values are not established; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/zone-link-keepalive.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x02Packet",
@@ -1860,7 +1860,7 @@
             40
           ],
           "confidence": "implemented",
-          "notes": "pcap_service_ambiguous=world,map; lane_ruling=moved_from_WorldClientbound; main_lane_count=12; chat_lane_count=0; layout_contract=no application byte read; deletes elements whose keys are not staged by 0x0008..0x000b, apart from the client guards, then empties the staged vector; layout_evidence=xivl-decomp@b17a8e6f6f8fabd6d77c667be17bf1675a010117:docs/net/low-opcode-pair-staging.md#the-0x0007-sweep; evidence_tier=STATIC"
+          "notes": "pcap_service_ambiguous=world,map; lane_ruling=moved_from_WorldClientbound; main_lane_count=12; chat_lane_count=0; group_boundary=this route also drops group requests still in the pending lookup, removes held groups whose type kind record does not keep them, subject to local membership conditions, and can send the /_init group request again for type 80001; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; layout_contract=no application byte read; deletes elements whose keys are not staged by 0x0008..0x000b, apart from the client guards, then empties the staged vector; layout_evidence=xivl-decomp@b17a8e6f6f8fabd6d77c667be17bf1675a010117:docs/net/low-opcode-pair-staging.md#the-0x0007-sweep; evidence_tier=STATIC"
         },
         {
           "name": "_0x0008",
@@ -3033,7 +3033,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.55; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0138 selects case 55 and callback slot 57; naming=placeholder retained; dispatch_boundary=structural callback slot does not identify an application handler, payload layout, packet meaning or server behavior; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.55; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0138 selects case 55 and callback slot 57; naming=placeholder retained; dispatch_boundary=the structural callback slot alone does not identify the handler or layout, which come from the element receive path; no_pcap_evidence; element_consumer=timing packet receiver raising _onReceiveTimingPacket with seconds, kind and flag; layout=u32 target seconds at application +0x00, u32 milliseconds at +0x04, u16 kind at +0x08 and signed u16 flag at +0x0a, read extent 12 bytes; delivery_boundary=a CharaElement with a closed rebuild gate discards it; semantic_boundary=kind and flag meanings are not established; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/s2c-0138-018e-0192-element-consumers.md; evidence_tier=STATIC"
         },
         {
           "name": "CommandResultX01Packet",
@@ -3179,7 +3179,7 @@
             64
           ],
           "confidence": "implemented",
-          "notes": "pcap_service_ambiguous=world,map; lane_ruling=moved_from_WorldClientbound; main_lane_count=12; chat_lane_count=0; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0143; dependency_status=closed"
+          "notes": "pcap_service_ambiguous=world,map; lane_ruling=moved_from_WorldClientbound; main_lane_count=12; chat_lane_count=0; removal_layout=u32 change kind at application +0x00, u64 reference values at +0x08 and +0x10 and u64 group id at +0x18; removal_behavior=queues a breakup request that removes the whole held group after the requests ahead of it and needs no end packet; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0143; dependency_status=closed"
         },
         {
           "name": "SetActorSubStatePacket",
@@ -3297,7 +3297,7 @@
             40
           ],
           "confidence": "implemented",
-          "notes": "client_semantics_evidence=data/client_opcode_semantics.json#s2c-0146; dependency_status=closed"
+          "notes": "layout=u32 actor value at application +0x00, u16 capacity at +0x04 and u8 package key at +0x06; package_behavior=mode 2 gives a committed but unstaged key a new empty package and other modes copy the committed package; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0146; dependency_status=closed"
         },
         {
           "name": "_0x0147",
@@ -3337,7 +3337,7 @@
             40
           ],
           "confidence": "pcap_observed",
-          "notes": "historical_interpretation=InventorySetEndPacket; historical_implementation_anchor=MapServerOpcode::InventorySetEnd; historical_status=unverified prior catalog association, retained as provenance only; naming=placeholder retained because packet identity is unconfirmed; capture_layout_evidence=data/vendor/captures/payload_layouts.json#layouts.s2c.0x0147; capture_sample_evidence=data/vendor/captures/payload_samples.json#samples.s2c.0x0147; retail_dispatch_evidence=data/zone_dispatch_map.json#cases.65 (case 65 routes to slot 67); default_callback_evidence=xivl-decomp:config/ffxivgame.vtable_slots.jsonl#83702 (ZoneProtoDownDummyCallback slot 67); default_callback_body=xivl-decomp:asm/ffxivgame/009b8900_FUN_00db8900.s#1-6 (RET 0xc); runtime_callback_boundary=xivl-decomp:asm/ffxivgame/009ae520_FUN_00dae520.s#26 selects DummyCallback for one dispatcher call; other runtime callback selection remains unresolved; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC"
+          "notes": "historical_interpretation=InventorySetEndPacket; historical_implementation_anchor=MapServerOpcode::InventorySetEnd; historical_status=unverified prior catalog association, retained as provenance only; naming=placeholder retained because packet identity is unconfirmed; capture_layout_evidence=data/vendor/captures/payload_layouts.json#layouts.s2c.0x0147; capture_sample_evidence=data/vendor/captures/payload_samples.json#samples.s2c.0x0147; retail_dispatch_evidence=data/zone_dispatch_map.json#cases.65 (case 65 routes to slot 67); default_callback_evidence=xivl-decomp:config/ffxivgame.vtable_slots.jsonl#83702 (ZoneProtoDownDummyCallback slot 67); default_callback_body=xivl-decomp:asm/ffxivgame/009b8900_FUN_00db8900.s#1-6 (RET 0xc); runtime_callback_boundary=xivl-decomp:asm/ffxivgame/009ae520_FUN_00dae520.s#26 selects DummyCallback for one dispatcher call; other runtime callback selection remains unresolved; static_slot_only=dispatcher slot in FUN_00DBFD10 and no consumer found in FUN_004DC690 or FUN_004CE190 (lower bound from static references); evidence=xivl-decomp:docs/net/opcode-handling-bounds.md; evidence_tier=STATIC; element_receive_boundary=the FUN_004DC690 jump-table entry is the common exit 0x004DD3A9, so no item effect follows on that path; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryListX01Packet",
@@ -3368,7 +3368,7 @@
             144
           ],
           "confidence": "implemented",
-          "notes": "decomp_anchor_evidence=data/vendor/client-structs/bcsy-opcode-bindings.json#BCS-Y-0545; decomp_anchor_locator=FUN_00576560"
+          "notes": "decomp_anchor_evidence=data/vendor/client-structs/bcsy-opcode-bindings.json#BCS-Y-0545; decomp_anchor_locator=FUN_00576560; item_record=item entries are 0x70 bytes with quantity at +0x08 and u16 slot at +0x10; one entry is read; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryListX08Packet",
@@ -3397,7 +3397,7 @@
             936
           ],
           "confidence": "implemented",
-          "notes": ""
+          "notes": "item_record=item entries are 0x70 bytes with quantity at +0x08 and u16 slot at +0x10; count_boundary=the signed byte at application +0x380 is not compared with 8; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryListX16Packet",
@@ -3421,7 +3421,7 @@
             1824
           ],
           "confidence": "implemented",
-          "notes": ""
+          "notes": "item_record=item entries are 0x70 bytes with quantity at +0x08 and u16 slot at +0x10; count_boundary=exactly 16 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryListX32Packet",
@@ -3446,7 +3446,7 @@
             3616
           ],
           "confidence": "implemented",
-          "notes": ""
+          "notes": "item_record=item entries are 0x70 bytes with quantity at +0x08 and u16 slot at +0x10; count_boundary=exactly 32 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryListX64Packet",
@@ -3459,7 +3459,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence"
+          "notes": "no_pcap_evidence; item_record=item entries are 0x70 bytes with quantity at +0x08 and u16 slot at +0x10; count_boundary=exactly 64 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "LinkedItemListX01Packet",
@@ -3480,7 +3480,7 @@
             40
           ],
           "confidence": "implemented",
-          "notes": ""
+          "notes": "item_record=link entries are 6 bytes: u16 destination slot, u16 source slot and u8 source package; one entry is read; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "LinkedItemListX08Packet",
@@ -3505,7 +3505,7 @@
             88
           ],
           "confidence": "implemented",
-          "notes": ""
+          "notes": "item_record=link entries are 6 bytes: u16 destination slot, u16 source slot and u8 source package; count_boundary=the signed byte at application +0x30 is not compared with 8; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "LinkedItemListX16Packet",
@@ -3518,7 +3518,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence"
+          "notes": "no_pcap_evidence; item_record=link entries are 6 bytes: u16 destination slot, u16 source slot and u8 source package; count_boundary=exactly 16 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "LinkedItemListX32Packet",
@@ -3531,7 +3531,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence"
+          "notes": "no_pcap_evidence; item_record=link entries are 6 bytes: u16 destination slot, u16 source slot and u8 source package; count_boundary=exactly 32 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "LinkedItemListX64Packet",
@@ -3544,7 +3544,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence"
+          "notes": "no_pcap_evidence; item_record=link entries are 6 bytes: u16 destination slot, u16 source slot and u8 source package; count_boundary=exactly 64 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryRemoveX01Packet",
@@ -3563,7 +3563,7 @@
             40
           ],
           "confidence": "implemented",
-          "notes": ""
+          "notes": "item_record=removal entries are u16 slots; one entry is read; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryRemoveX08Packet",
@@ -3581,7 +3581,7 @@
             56
           ],
           "confidence": "implemented",
-          "notes": ""
+          "notes": "item_record=removal entries are u16 slots; count_boundary=the signed byte at application +0x10 is not compared with 8; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryRemoveX16Packet",
@@ -3594,7 +3594,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence"
+          "notes": "no_pcap_evidence; item_record=removal entries are u16 slots; count_boundary=exactly 16 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryRemoveX32Packet",
@@ -3607,7 +3607,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence"
+          "notes": "no_pcap_evidence; item_record=removal entries are u16 slots; count_boundary=exactly 32 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "InventoryRemoveX64Packet",
@@ -3620,7 +3620,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence"
+          "notes": "no_pcap_evidence; item_record=removal entries are u16 slots; count_boundary=exactly 64 entries are applied with no count field or sentinel; the message length is not checked; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "_0x0157",
@@ -4074,7 +4074,7 @@
             40
           ],
           "confidence": "implemented",
-          "notes": "corpus zone_handoff_evidence.json: hits 5/5 zone-transition pcaps; rare/non-periodic firing pattern fits Inventory snapshot delivery on zone-in. Initial trigger-box candidate for slots 19-22 but ruled out - this fires as part of zone-load inventory bundle, not actor-region entry.; client_semantics_evidence=data/client_opcode_semantics.json#s2c-016d; dependency_status=closed"
+          "notes": "corpus zone_handoff_evidence.json: hits 5/5 zone-transition pcaps; rare/non-periodic firing pattern fits Inventory snapshot delivery on zone-in. Initial trigger-box candidate for slots 19-22 but ruled out - this fires as part of zone-load inventory bundle, not actor-region entry.; mode_behavior=u8 application +0x00 is stored as the update mode and the only compare found in item code is with 2; the start clears the current package and the publication defer flag but keeps staged packages; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-016d; dependency_status=closed"
         },
         {
           "name": "InventoryEndChangePacket",
@@ -4114,7 +4114,7 @@
             40
           ],
           "confidence": "implemented",
-          "notes": "corpus zone_handoff_evidence.json: hits 5/5 zone-transition pcaps; paired with 0x016D as InventoryBegin/End bracket of the zone-in inventory bundle. Not a trigger-box candidate.; client_semantics_evidence=data/client_opcode_semantics.json#s2c-016e; dependency_status=closed"
+          "notes": "corpus zone_handoff_evidence.json: hits 5/5 zone-transition pcaps; paired with 0x016D as InventoryBegin/End bracket of the zone-in inventory bundle. Not a trigger-box candidate.; end_behavior=closes the per-actor item command batch and queues it; without it nothing executes or publishes; publication is immediate unless an item command set the defer flag, in which case it waits for item loads; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-016e; dependency_status=closed"
         },
         {
           "name": "SetPushEventConditionWithCircle",
@@ -4244,7 +4244,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.112; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0176 selects case 112 and callback slot 114; naming=placeholder retained; receiver=0x004dd32b then 0x00576bf0 with no element lookup; field_map=two u32 lookup key words at application +0x00 and +0x04, u32[16] work values at +0x08, 0x48 bytes copied; behavior=applies one item work update as one transaction and dispatches _onUpdateWork on a key hit; key_boundary=the entry class and value meanings are not established; client_only=static client behavior does not establish a retail message name, application size or server behavior; consumer_evidence=xivl-decomp@0639836a47760beba608f05d97cafef52c868ffe:docs/net/s2c-00e4-0135-0176.md; evidence_tier=STATIC; no_pcap_evidence"
+          "notes": "dispatch_slot_evidence=data/zone_dispatch_map.json#cases.112; retail_client_analysis=ZoneProtoDown FUN_00DBFD10 opcode 0x0176 selects case 112 and callback slot 114; naming=placeholder retained; receiver=0x004dd32b then 0x00576bf0 with no element lookup; field_map=two u32 lookup key words at application +0x00 and +0x04, u32[16] work values at +0x08, 0x48 bytes copied; behavior=applies one item work update as one transaction and dispatches _onUpdateWork on a key hit; key_boundary=the entry class and value meanings are not established; client_only=static client behavior does not establish a retail message name, application size or server behavior; consumer_evidence=xivl-decomp@0639836a47760beba608f05d97cafef52c868ffe:docs/net/s2c-00e4-0135-0176.md; evidence_tier=STATIC; no_pcap_evidence; queue_boundary=builds and queues its own complete batch, so inside an open item transaction of the same actor it runs ahead of that transaction; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC"
         },
         {
           "name": "SetActorStatusPacket",
@@ -4395,7 +4395,7 @@
             152
           ],
           "confidence": "implemented",
-          "notes": "retail_client_analysis=FUN_00576250 routes the Group header and the client layout reads positional u32 groupTypeId at application offset 0x30; application_payload=0x78 bytes; observed_subpacket=0x98 bytes; observed_groupTypeId=10001 x14,10002 x265,30001 x65,30006 x4,50001 x2,80001 x11 across 361 headers; 30001_scope=65/65 party_battle_leve.pcapng; field_semantics=positional observation only, no group-kind mapping; client_evidence=BCS-Y-0564,xivl-client-structs:manifests/director_group_wire_identity.json#layouts.0x017C; capture_evidence=xivl-captures:studies/director-wire-identity/derived/accounting.json#group_type_candidate_distribution; client_only=layout and observed values do not establish server behavior; pcap_service_ambiguous=world,map; occupancy_pair=application +0x38 dwords are stored at group record +0x68 and +0x6c, and a resent header of a held group replaces them, zero included; member_count=u16 at application +0x74 is the entry count required for readiness; occupancy_evidence=xivl-decomp@0639836a47760beba608f05d97cafef52c868ffe:docs/net/group-occupancy-apply.md; evidence_tier=STATIC; member_count_evidence=xivl-decomp@0639836a47760beba608f05d97cafef52c868ffe:docs/net/content-group-member-rows.md; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x017c; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; client_semantics_evidence=data/client_opcode_semantics.json#s2c-017c; dependency_status=closed"
+          "notes": "retail_client_analysis=FUN_00576250 routes the Group header and the client layout reads positional u32 groupTypeId at application offset 0x30; application_payload=0x78 bytes; observed_subpacket=0x98 bytes; observed_groupTypeId=10001 x14,10002 x265,30001 x65,30006 x4,50001 x2,80001 x11 across 361 headers; 30001_scope=65/65 party_battle_leve.pcapng; field_semantics=positional observation only, no group-kind mapping; client_evidence=BCS-Y-0564,xivl-client-structs:manifests/director_group_wire_identity.json#layouts.0x017C; capture_evidence=xivl-captures:studies/director-wire-identity/derived/accounting.json#group_type_candidate_distribution; client_only=layout and observed values do not establish server behavior; pcap_service_ambiguous=world,map; occupancy_pair=application +0x38 dwords are stored at group record +0x68 and +0x6c, and a resent header of a held group replaces them, zero included; member_count=u16 at application +0x74 is the entry count required for readiness; occupancy_evidence=xivl-decomp@0639836a47760beba608f05d97cafef52c868ffe:docs/net/group-occupancy-apply.md; evidence_tier=STATIC; member_count_evidence=xivl-decomp@0639836a47760beba608f05d97cafef52c868ffe:docs/net/content-group-member-rows.md; apply_layout=u32 request key word at application +0x00 and u64 key value at +0x08, u32 change kind at +0x10, u64 reference values at +0x18 and +0x20, u64 group id at +0x28, group name id at +0x40 and NUL-ended name at +0x44; request_key=all 96 bits of +0x08 and +0x00 match later member and end packets; incomplete_input=entries that never reach the member count hold the front of the group request queue; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x017c; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; client_semantics_evidence=data/client_opcode_semantics.json#s2c-017c; dependency_status=closed"
         },
         {
           "name": "GroupMembersBeginPacket",
@@ -4427,7 +4427,7 @@
             64
           ],
           "confidence": "implemented",
-          "notes": "pcap_service_ambiguous=world,map; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x017d; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; client_semantics_evidence=data/client_opcode_semantics.json#s2c-017d; dependency_status=closed"
+          "notes": "pcap_service_ambiguous=world,map; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x017d; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; begin_behavior=passes the signed word at application +0x18 to the pending request; the ordinary entry builder ignores it and the online status updater requires it as its expected count; a key with no pending request reaches the CRT invalid parameter routine; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-017d; dependency_status=closed"
         },
         {
           "name": "GroupMembersEndPacket",
@@ -4459,7 +4459,7 @@
             56
           ],
           "confidence": "implemented",
-          "notes": "pcap_service_ambiguous=world,map; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x017e; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; client_semantics_evidence=data/client_opcode_semantics.json#s2c-017e; dependency_status=closed"
+          "notes": "pcap_service_ambiguous=world,map; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x017e; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; end_behavior=sets a request flag and erases the key from the pending lookup; it does not gate the apply of an ordinary entry builder; a key with no pending request reaches the CRT invalid parameter routine; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-017e; dependency_status=closed"
         },
         {
           "name": "GroupMembersX08Packet",
@@ -4487,7 +4487,7 @@
             440
           ],
           "confidence": "implemented",
-          "notes": "retail_client_analysis=FUN_005762E0 routes the eight-entry Group member update; application_payload=0x198 bytes; observed_subpacket=0x1b8 bytes; member_layout=eight 0x30-byte records at application offset 0x10; memberCount=u32 at application offset 0x190 with observed values 1 x12 and 2 x15; client_evidence=xivl-client-structs:manifests/director_group_wire_identity.json#layouts.0x017F; capture_evidence=xivl-captures:studies/director-wire-identity/derived/group-members.csv#opcode=0x017F; client_only=layout and observed values do not establish server behavior; pcap_service_ambiguous=world,map; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x017f; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; client_semantics_evidence=data/client_opcode_semantics.json#s2c-017f; dependency_status=closed"
+          "notes": "retail_client_analysis=FUN_005762E0 routes the eight-entry Group member update; application_payload=0x198 bytes; observed_subpacket=0x1b8 bytes; member_layout=eight 0x30-byte records at application offset 0x10; memberCount=u32 at application offset 0x190 with observed values 1 x12 and 2 x15; client_evidence=xivl-client-structs:manifests/director_group_wire_identity.json#layouts.0x017F; capture_evidence=xivl-captures:studies/director-wire-identity/derived/group-members.csv#opcode=0x017F; client_only=layout and observed values do not establish server behavior; pcap_service_ambiguous=world,map; row_fields=u32 actor id at row +0x00, name id at +0x04, layout id at +0x08, u8 flag at +0x0d and name at +0x0e; count_boundary=the client sign extends the byte at application +0x190 and does not clamp it to 8; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; login_service_attribution=map_main_lane; login_evidence=xivl-captures:derived/lane_observations.json#lanes/main/s2c/0x017f; login_capture_sha256=28e06b54fe559870031f077f8549b9244caafa7e5177dbca08a7feae6c2b1b62; client_semantics_evidence=data/client_opcode_semantics.json#s2c-017f; dependency_status=closed"
         },
         {
           "name": "GroupMembersX16Packet",
@@ -4500,7 +4500,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0180; dependency_status=closed"
+          "notes": "no_pcap_evidence; count_boundary=all 16 rows are delivered including unused ones, so a complete player group needs header member count equal to the appended rows; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0180; dependency_status=closed"
         },
         {
           "name": "GroupMembersX32Packet",
@@ -4513,7 +4513,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0181; dependency_status=closed"
+          "notes": "no_pcap_evidence; count_boundary=all 32 rows are delivered including unused ones, so a complete player group needs header member count equal to the appended rows; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0181; dependency_status=closed"
         },
         {
           "name": "GroupMembersX64Packet",
@@ -4526,7 +4526,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "no_pcap_evidence; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0182; dependency_status=closed"
+          "notes": "no_pcap_evidence; count_boundary=all 64 rows are delivered including unused ones, so a complete player group needs header member count equal to the appended rows; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/group-store-transaction.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0182; dependency_status=closed"
         },
         {
           "name": "ContentMembersX08Packet",
@@ -4776,7 +4776,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "decomp_routed",
-          "notes": "decomp_source=cross_reference; client_receiver=ChangeSystemStatReceiver (lua_actor_impl_slot=64); role=server-to-client set-retainer-star (ChangeSystemStat); 8-byte body, 1-byte isStarred at body+0 sets the star above a retainer's head during item search; slot1_fn=FUN_0089ca80 (41-insn SEH but no calls - inline state update; CharaBase cast; tail-jmp to 0x6fae70 the _onChangeSystemFlag Lua firer); no_reference_path; no_reference_source; no_pcap_evidence (catalog_extension)",
+          "notes": "decomp_source=cross_reference; client_receiver=ChangeSystemStatReceiver (lua_actor_impl_slot=64); role=server-to-client set-retainer-star (ChangeSystemStat); 8-byte body, 1-byte isStarred at body+0 sets the star above a retainer's head during item search; slot1_fn=FUN_0089ca80 (41-insn SEH but no calls - inline state update; CharaBase cast; tail-jmp to 0x6fae70 the _onChangeSystemFlag Lua firer); no_reference_path; no_reference_source; no_pcap_evidence (catalog_extension); layout_correction=the whole u32 at application +0x00 reaches the stored system flag word, so the one-byte isStarred reading understates the read; delivery_boundary=a CharaElement with a closed rebuild gate discards it; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/s2c-0138-018e-0192-element-consumers.md; evidence_tier=STATIC",
           "retail_class_name": "Application::Lua::Script::Client::Command::Network::ChangeSystemStatReceiver"
         },
         {
@@ -4801,7 +4801,7 @@
             40
           ],
           "confidence": "decomp_routed",
-          "notes": "retail_client_analysis=FUN_00576C60 forwards opcode 0x018f into FUN_0076BE30; direct_payload_reads=none in wrapper and worker; application_payload=8 bytes, zero in all retained samples but semantically unknown; shared_helper_boundary=FUN_0076B950,FUN_0075F720; FUN_00759220 only writes a local byte 0xff; observed=15 retained 40-byte subpackets across 8 captures; corpus_aggregate=28 events; semantic_status=decomp_routed; naming=placeholder retained because retail does not establish a stable packet noun; candidate_label=MassSetItemModifierBeginPacket is an imported source-manifest term, not retail-proven; client_only=route and payload non-use do not establish server behavior; prior_label=MapServerOpcode::MassSetItemModifierBegin; conflict=implementation anchor and packet noun lack a source-owned declaration; client_evidence=BCS-Y-0581,BCS-Y-0722,BCS-Y-0954; client_semantics_evidence=data/client_opcode_semantics.json#s2c-018f; dependency_status=closed"
+          "notes": "retail_client_analysis=FUN_00576C60 forwards opcode 0x018f into FUN_0076BE30; direct_payload_reads=none in wrapper and worker; application_payload=8 bytes, zero in all retained samples but semantically unknown; shared_helper_boundary=FUN_0076B950,FUN_0075F720; FUN_00759220 only writes a local byte 0xff; observed=15 retained 40-byte subpackets across 8 captures; corpus_aggregate=28 events; semantic_status=decomp_routed; naming=placeholder retained because retail does not establish a stable packet noun; candidate_label=MassSetItemModifierBeginPacket is an imported source-manifest term, not retail-proven; client_only=route and payload non-use do not establish server behavior; prior_label=MapServerOpcode::MassSetItemModifierBegin; conflict=implementation anchor and packet noun lack a source-owned declaration; client_evidence=BCS-Y-0581,BCS-Y-0722,BCS-Y-0954; queue_boundary=shares the per-actor building batch with item records, and its start command clears the current package and defer flag; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-018f; dependency_status=closed"
         },
         {
           "name": "_0x0190",
@@ -4849,7 +4849,7 @@
             40
           ],
           "confidence": "decomp_routed",
-          "notes": "retail_client_analysis=FUN_00576D40 forwards opcode 0x0191 into FUN_0076BF10; direct_payload_reads=none in wrapper and worker; application_payload=8 bytes, zero in all retained samples but semantically unknown; shared_helper_boundary=FUN_0076B950,FUN_0075F910,FUN_0075F7C0,FUN_0076BA10,FUN_00768B10,FUN_007840D0; observed=15 retained 40-byte subpackets across 8 captures; corpus_aggregate=28 events; semantic_status=decomp_routed; naming=placeholder retained because retail does not establish a stable packet noun; candidate_label=MassSetItemModifierEndPacket is an imported source-manifest term, not retail-proven; client_only=route and payload non-use do not establish server behavior; prior_label=MapServerOpcode::MassSetItemModifierEnd; conflict=implementation anchor and packet noun lack a source-owned declaration; client_evidence=BCS-Y-0583,BCS-Y-0723,BCS-Y-0955; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0191; dependency_status=closed"
+          "notes": "retail_client_analysis=FUN_00576D40 forwards opcode 0x0191 into FUN_0076BF10; direct_payload_reads=none in wrapper and worker; application_payload=8 bytes, zero in all retained samples but semantically unknown; shared_helper_boundary=FUN_0076B950,FUN_0075F910,FUN_0075F7C0,FUN_0076BA10,FUN_00768B10,FUN_007840D0; observed=15 retained 40-byte subpackets across 8 captures; corpus_aggregate=28 events; semantic_status=decomp_routed; naming=placeholder retained because retail does not establish a stable packet noun; candidate_label=MassSetItemModifierEndPacket is an imported source-manifest term, not retail-proven; client_only=route and payload non-use do not establish server behavior; prior_label=MapServerOpcode::MassSetItemModifierEnd; conflict=implementation anchor and packet noun lack a source-owned declaration; client_evidence=BCS-Y-0583,BCS-Y-0723,BCS-Y-0955; queue_boundary=ends the per-actor building batch, including any open item records for that actor; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/item-transaction-failure-and-ordering.md; evidence_tier=STATIC; client_semantics_evidence=data/client_opcode_semantics.json#s2c-0191; dependency_status=closed"
         },
         {
           "name": "_0x0192",
@@ -4862,7 +4862,7 @@
           "observedIn": [],
           "payloadLengths": [],
           "confidence": "implemented",
-          "notes": "role=server-to-client play-time / parental-control (addiction-limit) message. inferred_not_observed_in_corpus.",
+          "notes": "role=server-to-client play-time / parental-control (addiction-limit) message. inferred_not_observed_in_corpus.; element_consumer=play time limit receiver raising _onReceiveLimitAddicted with kind plus 1; layout=u8 kind at application +0x00; language_gate=acted on only when the client language dword is 4 or 5, read as chs and cht (INFERRED); delivery_boundary=a CharaElement with a closed rebuild gate discards it; consumer_evidence=xivl-decomp@b460aa45c8c2fdfea73f8088438752d2dfb0d46b:docs/net/s2c-0138-018e-0192-element-consumers.md; evidence_tier=STATIC",
           "retail_class_name": "Application::Lua::Script::Client::Command::Network::AddictLoginTimeKindReceiver"
         },
         {
