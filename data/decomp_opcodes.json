@@ -5,7 +5,7 @@
     "name": "_0x0001",
     "service": "world",
     "direction": "clientbound",
-    "evidence": "ChatProtoDown dispatcher FUN_00E40630 maps clientbound opcode 0x0001 to callback-interface slot 6. The tracked retail dispatcher enumeration covers four low-range values, 0x0001, 0x0002, 0x0003 and 0x00c8, at slots 6 through 9. Source: xivl-decomp:config/ffxivgame.symbol_evidence.json#ChatProtoDown_opcode_dispatcher; binary SHA-256 9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9; producing tool tools/extract_opcode_dispatch.py. The known caller installs ChatProtoDownDummyCallback, whose callback stubs are documented in xivl-decomp:docs/net/stream-pump-and-state.md#va-0x004e2670. This identifies a structural clientbound Chat route, not a packet name, payload layout, application effect or server policy.",
+    "evidence": "ChatProtoDown dispatcher FUN_00E40630 maps clientbound opcode 0x0001 to callback-interface slot 2. Source: xivl-decomp:config/ffxivgame.symbol_evidence.json#ChatProtoDown_opcode_dispatcher; binary SHA-256 9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9; producing tool tools/extract_opcode_dispatch.py. The known caller installs ChatProtoDownDummyCallback, whose callback stubs are documented in xivl-decomp:docs/net/stream-pump-and-state.md#va-0x004e2670. This identifies a structural clientbound Chat route, not a packet name, payload layout, application effect or server policy.",
     "likely_role": "Unidentified Chat clientbound callback route",
     "source": "clientbound_dispatch_completion"
   },
@@ -15,8 +15,8 @@
     "name": "_0x0001",
     "service": "lobby",
     "direction": "clientbound",
-    "evidence": "Lobby s2c dispatcher (LobbyProtoDownCallbackInterface slot 1 at VA 0x00da4160) case 0 routes opcode 0x0001 to active-callback slot 2. Bootup-active callback is RaptureLobbyCallback; slot 2 handler at VA 0x0088e5e0 is 144 bytes with SEH and stores service-id [+0x1bac]=0x1bc.",
-    "likely_role": "Service-ack / session-init",
+    "evidence": "Lobby s2c dispatcher (LobbyProtoDownCallbackInterface slot 1 at VA 0x00da4160) case 0 routes opcode 0x0001 to active-callback slot 2.",
+    "likely_role": "Lobby slot-only opcode, no consumer found",
     "source": "lobby_dispatcher_decomp"
   },
   {
@@ -35,8 +35,8 @@
     "name": "_0x0010",
     "service": "lobby",
     "direction": "clientbound",
-    "evidence": "Lobby s2c dispatcher case 6 (jump-table entry index = (opcode - 0x0001), so opcode 0x0010 lands at slot index 6 when accounting for sparse mapping) routes to RaptureLobbyCallback slot 8. Slot 8 entry exists in the vtable but its body was not decoded in the #4 pass.",
-    "likely_role": "Game-login response / lobby-to-game transition",
+    "evidence": "Lobby s2c dispatcher case 6 (jump-table entry index = (opcode - 0x0001), so opcode 0x0010 lands at slot index 6 when accounting for sparse mapping) maps it to slot 8 of the dispatcher, which drives only DummyCallback stubs.",
+    "likely_role": "Reply consumed by CharaMakeOperation::onRecv",
     "source": "lobby_dispatcher_decomp"
   },
   {
@@ -45,8 +45,8 @@
     "name": "_0x01F4",
     "service": "lobby",
     "direction": "clientbound",
-    "evidence": "Lobby s2c dispatcher special-case path at VA 0x00da417b (out-of-band branch when opcode does not fall in the dense 0x0001-0x0017 range) jumps to VA 0x00da426d, which calls active-callback slots 12 and 13. Slots 12/13 of RaptureLobbyCallback handle generic OOB notifications.",
-    "likely_role": "Generic out-of-band lobby notification",
+    "evidence": "Lobby s2c dispatcher special-case path at VA 0x00da417b (out-of-band branch when opcode does not fall in the dense 0x0001-0x0017 range) jumps to VA 0x00da426d, which calls active-callback slot 12, while 0x01F5 takes slot 13. The dispatcher drives only DummyCallback stubs.",
+    "likely_role": "Lobby slot-only opcode, no consumer found",
     "source": "lobby_dispatcher_decomp"
   },
   {
