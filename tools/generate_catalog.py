@@ -36,10 +36,9 @@ MAP_SOCIAL_NEIGHBORHOOD = {
             "no_pcap_evidence; retail_client_analysis=FUN_004C9DA0 builds a 0x30-byte "
             "inner record for opcode 0x01c9 and routes it through FUN_004E0240 to the Zone "
             "forwarder FUN_00DAE010; application_size=32; builder_fields=linked-list iteration "
-            "with four qwords copied from param_2; semantic_boundary=Mail/Letter UI caller "
-            "context supports the subsystem but not an add/remove-social noun or server policy; "
+            "with four qwords copied from param_2; semantic_boundary=the blacklist window handler calls this builder to add a name and server policy is unresolved; "
             "prior_packet_label=AddRemoveSocialPacket; prior_label=MapClientOpcode::AddBlacklist; "
-            "conflict=inherited social noun and implementation anchor disagree with Mail/Letter client evidence; "
+            "conflict=inherited social noun agrees with the blacklist window handler trace, which supersedes the earlier Mail/Letter caller reading; "
             "naming=placeholder retained; client_only=producer construction does not establish "
             "server behavior; client_re_evidence=xivl-client-structs:manifests/c2s_emit_sites.json#byOpcode.0x01C9; "
             "client_role_evidence=xivl-client-structs:manifests/cluster_refinements_unobserved.json#0x01c9"
@@ -54,10 +53,9 @@ MAP_SOCIAL_NEIGHBORHOOD = {
             "no_pcap_evidence; retail_client_analysis=FUN_004B7D70 builds a 0x30-byte "
             "inner record for opcode 0x01ca and routes it through FUN_004E0240 to the Zone "
             "forwarder FUN_00DAE010; application_size=32; builder_fields=four qwords copied "
-            "from param_2; semantic_boundary=Mail/Letter UI caller context supports an "
-            "attribute-update role but not remove-blacklist or server policy; "
+            "from param_2; semantic_boundary=the blacklist window handler calls this builder to remove a name and server policy is unresolved; "
             "prior_packet_label=AddRemoveSocialPacket; prior_label=MapClientOpcode::RemoveBlacklist; "
-            "conflict=inherited social noun and implementation anchor disagree with Mail/Letter client evidence; "
+            "conflict=inherited social noun agrees with the blacklist window handler trace, which supersedes the earlier Mail/Letter caller reading; "
             "naming=placeholder retained; client_only=producer construction does not establish "
             "server behavior; client_re_evidence=xivl-client-structs:manifests/c2s_emit_sites.json#byOpcode.0x01CA; "
             "client_role_evidence=xivl-client-structs:manifests/cluster_refinements_unobserved.json#0x01ca"
@@ -75,8 +73,7 @@ MAP_SOCIAL_NEIGHBORHOOD = {
             "object offset 0xc40 with remaining application bytes unresolved; producer_behavior=state "
             "gates and self-actor/login callers establish a startup state-machine step; "
             "prior_label=MapClientOpcode::BlacklistRequest; conflict=inherited implementation anchor is not independent retail evidence; "
-            "semantic_boundary=the specific blacklist noun depends on inherited catalog vocabulary, "
-            "not an independently decoded payload; naming=placeholder retained; client_only=producer "
+            "semantic_boundary=this is the blacklist page request, identified by its reply; naming=placeholder retained; client_only=producer "
             "state transitions do not establish server policy; client_re_evidence=xivl-client-structs:manifests/symbols.json#BCS-Y-1071"
         ),
     },
@@ -91,10 +88,8 @@ MAP_SOCIAL_NEIGHBORHOOD = {
             "forwarder FUN_00DAE010; application_size=32; builder_fields=linked-list iteration "
             "with four qwords; "
             "prior_packet_label=AddRemoveSocialPacket; prior_label=MapClientOpcode::AddFriendlist; "
-            "conflict=inherited social noun and implementation anchor disagree with Mail/Letter client evidence; "
-            "semantic_boundary=Mail/Letter caller clustering is supported, but the caller has no "
-            "distinguishing strings and does not establish add-friend or "
-            "server policy; naming=placeholder retained; client_only=producer construction does "
+            "conflict=inherited social noun agrees with the friend window handler trace, which supersedes the earlier Mail/Letter caller reading; "
+            "semantic_boundary=the friend window handler calls this builder to add a friend by name and server policy is unresolved; naming=placeholder retained; client_only=producer construction does "
             "not establish server behavior; client_re_evidence=xivl-client-structs:manifests/c2s_emit_sites.json#byOpcode.0x01CC; "
             "client_role_evidence=xivl-client-structs:manifests/cluster_refinements_unobserved.json#0x01cc"
         ),
@@ -108,13 +103,10 @@ MAP_SOCIAL_NEIGHBORHOOD = {
             "no_pcap_evidence; retail_client_analysis=FUN_004B7E30 contains a 0x30-byte "
             "inner-record builder for opcode 0x01cd and a route through FUN_004E0240 to the Zone "
             "forwarder FUN_00DAE010; application_size=32; builder_fields=four qwords; "
-            "evidence_conflict=c2s_emit_sites records a caller while the later exhaustive "
-            "reference and byte-pattern pass reports no instruction or function-pointer references; "
+            "evidence_conflict=an earlier reference and byte-pattern pass reported no references, which the friend window handler trace supersedes; "
             "prior_packet_label=AddRemoveSocialPacket; prior_label=MapClientOpcode::RemoveFriendlist; "
-            "conflict=inherited social noun and implementation anchor are unsupported by the reachability evidence; "
-            "semantic_boundary=compiled builder only, with runtime production and remove-friend "
-            "semantics unresolved; naming=placeholder retained; client_only=dead-or-unreachable "
-            "client code does not establish server behavior; client_re_evidence=xivl-client-structs:manifests/c2s_emit_sites.json#byOpcode.0x01CD; "
+            "conflict=inherited implementation anchor is not independent retail evidence; "
+            "semantic_boundary=the friend window handler calls this builder to remove a friend by name, with runtime delivery and server policy unresolved; naming=placeholder retained; client_only=producer construction does not establish server behavior; client_re_evidence=xivl-client-structs:manifests/c2s_emit_sites.json#byOpcode.0x01CD; "
             "client_conflict_evidence=xivl-client-structs:manifests/cluster_refinements_unresolved.json#0x01cd"
         ),
     },
@@ -130,8 +122,7 @@ MAP_SOCIAL_NEIGHBORHOOD = {
             "offset 0xcb0 with remaining application bytes unresolved; producer_behavior=state gate "
             "and login/UI callers establish a startup or social state-machine step; "
             "prior_label=MapClientOpcode::FriendlistRequest; conflict=inherited implementation anchor is not independent retail evidence; "
-            "semantic_boundary=the specific friendlist noun is not independently decoded from the "
-            "payload; naming=placeholder retained; client_only=producer state transitions do not "
+            "semantic_boundary=this is the friend list page request, identified by its reply; naming=placeholder retained; client_only=producer state transitions do not "
             "establish server policy; client_re_evidence=xivl-client-structs:manifests/symbols.json#BCS-Y-1072"
         ),
     },
@@ -144,12 +135,9 @@ MAP_SOCIAL_NEIGHBORHOOD = {
             "retail_client_analysis=FUN_004B7EF0 builds a 0x18-byte inner record for opcode "
             "0x01cf and routes it through FUN_004E0240 to the Zone forwarder FUN_00DAE010; "
             "application_size=8; builder_fields=one state field copied from object offset 0xcb0 "
-            "with remaining application bytes unresolved; producer_behavior=state gate and two UI "
-            "callers establish a social/party initiation boundary; "
+            "with remaining application bytes unresolved; producer_behavior=state gate with the s2c 0x01CF reply handler and the friend list window entry handler as callers; "
             "prior_label=MapClientOpcode::FriendStatusRequest; conflict=inherited implementation anchor is not independent retail evidence; "
-            "semantic_boundary=observations in friend-search and party-invite scenarios do not "
-            "distinguish a friend-status noun, "
-            "causality, or server policy; naming=placeholder retained; client_only=producer state "
+            "semantic_boundary=the request is for friend online-status pages, while capture scenarios do not establish causality or server policy; naming=placeholder retained; client_only=producer state "
             "transitions do not establish server behavior; client_re_evidence=xivl-client-structs:manifests/symbols.json#BCS-Y-1073; "
             "capture_layout_evidence=xivl-captures:derived/payload_layouts.json#layouts.c2s.0x01cf"
         ),
@@ -823,14 +811,13 @@ OVERRIDES = [
         "24-emitter 0x01C3..0x01DF action-system traffic cluster.; likely_role=Map "
         "action-system request (0x01C3-0x01DF cluster: combat/skill/action use; specific "
         "role TBD via pcap correlation)",
-        "no_pcap_evidence; client_context=Bounded mail-compose send context; "
+        "no_pcap_evidence; client_context=Bounded support desk request context; "
         "producer=FUN_004B80E0 constructs 0x01D2 and reaches FUN_004E0240.; "
         "field_geometry=IPC 24 bytes; application 8 bytes: provider-result u32 at +0 and "
         "four unresolved bytes at +4.; "
         "client_contract=xivl-client-structs:manifests/structs.json#BCS-S-0353; "
         "framing_contract=xivl-client-structs:docs/search-recruitment-wire-contract.md#outbound-framing;"
-        " semantic_boundary=The context-token domain and mail delivery policy are "
-        "unresolved; the GM-ticket label is implementation provenance.; "
+        " semantic_boundary=This is the support desk issue category list request, not a mail send, and server policy is unresolved; the GM-ticket label is implementation provenance.; "
         "confidence_boundary=the native emitter anchor does not confirm the retained packet"
         " name, implementation label, server policy or acceptance; "
         "decomp_source=tierd_outbound_scan; bcsy_ref=BCS-Y-0324; "
@@ -907,14 +894,13 @@ OVERRIDES = [
         "24-emitter 0x01C3..0x01DF action-system traffic cluster.; likely_role=Map "
         "action-system request (0x01C3-0x01DF cluster: combat/skill/action use; specific "
         "role TBD via pcap correlation)",
-        "no_pcap_evidence; client_context=Bounded mail-compose field-update context; "
+        "no_pcap_evidence; client_context=Bounded support desk ticket context; "
         "producer=FUN_004B82A0 constructs 0x01D5 and reaches FUN_004E0240.; "
         "field_geometry=IPC 2200 bytes (0x898); application 2184 bytes (0x888): two leading"
         " dwords, a 32-dword block at +8, and a 512-dword block at +0x88.; "
         "client_contract=xivl-client-structs:manifests/structs.json#BCS-S-0350; "
         "framing_contract=xivl-client-structs:docs/search-recruitment-wire-contract.md#outbound-framing;"
-        " semantic_boundary=Individual field meanings and mail transaction policy remain "
-        "unresolved. IPC 2200 is not a 2200-byte application, and the final block is not "
+        " semantic_boundary=This is support desk ticket submission, not a mail message, and server ticket policy is unresolved. IPC 2200 is not a 2200-byte application, and the final block is not "
         "513 dwords; the GM-support label is implementation provenance.; "
         "confidence_boundary=the native emitter anchor does not confirm the retained packet"
         " name, implementation label, server policy or acceptance; "
@@ -993,9 +979,8 @@ OVERRIDES = [
         "application_contract=xivl-client-structs:manifests/structs.json#BCS-S-0379; "
         "application_extent=16 bytes excluding the 16-byte game-message prefix; "
         "expected_response=0x000d is written only on the successful send path; "
-        "field_boundary=sequence u32, two state-supplied values and constant byte 0x11; "
-        "zero-only spans retain unknown types; semantic_boundary=request-value meanings "
-        "and ordinary roster readiness remain unresolved; "
+        "field_boundary=sequence u32, account record byte, constant byte 0x11 and service account id; "
+        "zero-only spans retain unknown types; semantic_boundary=the account record byte meaning and ordinary roster readiness remain unresolved; "
         "operation_boundary=xivl-client-structs:docs/login-state-boundaries.md#native-owners-and-readers; "
         "client_only=static construction and expected-response fields do not establish "
         "server behavior, delivery or client acceptance",
@@ -1036,8 +1021,7 @@ OVERRIDES = [
         "application_extent=144 bytes excluding the 16-byte game-message prefix; "
         "operation_state=2; expected_response=0x000c; field_boundary=sequence u32, "
         "halfwords 0/0x006e/0x1347 and bounded text capacities 64/32/32; zero-only "
-        "spans retain unknown types; semantic_boundary=text roles, halfword meanings "
-        "and complete server admission policy remain unresolved; "
+        "spans retain unknown types; semantic_boundary=halfword meanings and complete server admission policy remain unresolved; "
         "operation_boundary=xivl-client-structs:docs/login-state-boundaries.md#native-owners-and-readers; "
         "client_only=static construction and expected-response fields do not establish "
         "server behavior, delivery or client acceptance",
@@ -1245,16 +1229,9 @@ BOUNDS_PAGE = "xivl-decomp:docs/net/opcode-handling-bounds.md"
 NOTE_TOKEN_APPENDS = [
     (
         "LobbyClientbound",
-        "0x0002",
-        "Error",
-        f"static_consumer_boundary=no lobby Down consumer found for 0x0002 and the "
-        f"retail lobby error opcode is 0x01f5; evidence={BOUNDS_PAGE}; evidence_tier=STATIC",
-    ),
-    (
-        "LobbyClientbound",
         "0x0010",
         "_0x0010",
-        f"static_consumer_boundary=dispatcher slot in RaptureLobbyCallback is a no-op stub, "
+        f"static_consumer_boundary=dispatcher slot is a DummyCallback no-op stub, "
         f"real consumer FUN_00DAAC30 CharaMakeOperation; evidence={BOUNDS_PAGE}; "
         f"evidence_tier=STATIC",
     ),
@@ -1269,7 +1246,7 @@ NOTE_TOKEN_APPENDS = [
         "LobbyClientbound",
         "0x01f5",
         "_0x01F5",
-        f"static_consumer_boundary=error consumers FUN_00DA9EC0 and FUN_004E2850 "
+        f"static_consumer_boundary=login reply consumers FUN_00DA9EC0 and FUN_004E2850 "
         f"(cmp word [edi+2],1F5h at 0x004e2bde) with lobby identity INFERRED; "
         f"evidence={BOUNDS_PAGE}; evidence_tier=STATIC",
     ),
@@ -4432,7 +4409,7 @@ PAGE_CITATIONS = [
         "_0x0190",
         "docs/net/s2c-0190-persistent-consumer.md#record-projection-and-queue",
         False,
-        "Each record is persisted by the RaptureElementContainer consumer and queued, field meanings are not established",
+        "Each record is persisted by the RaptureElementContainer consumer and queued",
     ),
     (
         "MapClientbound",
@@ -5017,6 +4994,582 @@ PAGE_CITATIONS = [
         "docs/net/support-desk-exchange.md#what-the-windows-do-with-the-replies",
         True,
         "The information window advances for any result byte",
+    ),
+    (
+        "MapClientbound",
+        "0x0005",
+        "SetMapPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/resource/setmap-layout-and-actor-inputs.md#character-cap",
+        True,
+        "The +8 u8 is a character cap published before the region test, so a SetMap that stages nothing still publishes it. The appearance store scheduler keeps the N nearest counted actors to a reference point with height counted double, with exceptions for linked actors, an always-kept actor and two client gates, and returns the offered appearance only for kept actors. That the reference actor is the local player is INFERRED",
+    ),
+    (
+        "MapClientbound",
+        "0x018a",
+        "_0x018A",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/s2c-018a-current-snapshot.md#keys-and-values",
+        True,
+        "The two value dwords are one u64 group id, the 0x017C header field at +0x28, and the u32 key is the number Lua passes to the current-group getters. This supersedes the opaque u64 component wording of the consumer trace",
+    ),
+    (
+        "MapClientbound",
+        "0x0190",
+        "_0x0190",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/resolved-payload-fields.md#map-s2c-0x0190-work-block",
+        True,
+        "+0x00 is a u64 item id used as the lookup key, +0x08 is the 64-byte normalItemWork._sync block and +0x48..+0x67 is not read. The record is staged until the 0x0191 end step, writes the block only for an item id that already has a client work object and does not raise _onUpdateWork. This supersedes the neutral header and unresolved field_semantics wording of the route record",
+    ),
+    (
+        "MapClientbound",
+        "0x0166",
+        "_0x0166",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/script/sendlog-sink-chain.md#sl-06-parameters",
+        True,
+        "WithoutActor shape 0 with no parameter body",
+    ),
+    (
+        "MapClientbound",
+        "0x0189",
+        "CreateNamedGroupMultiple",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/named-group-apply-and-chat-type.md#record-fields-the-client-reads",
+        True,
+        "Records of 0x40 bytes: u64 group id +0x00, u32 type +0x08, i32 name id +0x0C, four u32 chat tokens +0x10, NUL-terminated name +0x20",
+    ),
+    (
+        "MapClientbound",
+        "0x0189",
+        "CreateNamedGroupMultiple",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/named-group-apply-and-chat-type.md#apply",
+        True,
+        "A record for an unknown group inserts it with the local player as its only member. For a stored group it zeroes the occupancy pair and, only if the name text differs, updates the name and name id, leaving type and chat tokens unchanged",
+    ),
+    (
+        "MapClientbound",
+        "0x0189",
+        "CreateNamedGroupMultiple",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/named-group-record-routes.md#routes",
+        True,
+        "A signed count byte at +0x200, and a count not above 0 reads no record. That eight record positions precede it is INFERRED",
+    ),
+    (
+        "MapClientbound",
+        "0x0189",
+        "CreateNamedGroupMultiple",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/client-message-limits.md#0x0189-record-count",
+        True,
+        "The count byte has no upper clamp",
+    ),
+    (
+        "MapClientbound",
+        "0x0188",
+        "CreateNamedGroup",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/named-group-record-routes.md#routes",
+        True,
+        "The payload is passed to the same record reader 0x006CC390 that 0x0189 calls per record, with no record loop. That the payload is one record of the 0x0189 layout is INFERRED",
+    ),
+    (
+        "MapClientbound",
+        "0x017a",
+        "SynchGroupWorkValuesPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/client-message-limits.md#0x017a-group-work-stream",
+        True,
+        "The payload is the group id, a u8 stream length at +0x08 and the property stream from +0x09. A group id not in the client store skips the whole stream. For a known group, a zero length or a property hash not in the group's work context calls the invalid parameter routine",
+    ),
+    (
+        "LobbyClientbound",
+        "0x0002",
+        "Error",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-reply-error-classification.md#error-reply-to-the-operation",
+        True,
+        "While operation state +0x10 is 2, reply handler 0x00DAD8F0 sends opcode 2 to operation slot 2, which is 0x00DAD7B0 in the lobby login, service login, character and game login tables. It continues only when application +0x00 equals operation +0x0C, then passes errorCode +0x08, status +0x0C, u16 textId +0x10 and the message string +0x14 to the operation callback. This supersedes the no-consumer reading of the opcode bounds page",
+    ),
+    (
+        "LobbyClientbound",
+        "0x01f5",
+        "_0x01F5",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/resolved-payload-fields.md#lobby-s2c-0x01f5",
+        True,
+        "Login reply, not the lobby error opcode: sequence u32 +0x00, ticket u32 +0x04, port u16 +0x0A and host string +0x0C. 0x00DA9EC0 takes its success call only with a nonzero ticket and a nonempty host, and 0x004E2850 tests only the opcode and stores host and port for a later dial, with the lobby identity of its queue INFERRED",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000c",
+        "AccountListPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-service-account-list.md#clientbound-0x000c",
+        True,
+        "Service account list: u8 +0x08 with bits 1 to 7 all zero clears the stored list, u8 count +0x09, u8 region +0x0A, u8 +0x0B kept with no reader traced, 0x48-byte records at +0x10 with u32 account id +0x00, u8 +0x04 echoed in c2s 0x0003 and NUL-terminated account name +0x08",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000c",
+        "AccountListPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-service-account-list.md#region-byte",
+        True,
+        "The region byte replaces the client region setting",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000d",
+        "CharacterListPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-character-appearance-string.md#record-bytes-0x19-to-0x4f",
+        True,
+        "Character list: in the first record window, application flag byte +0x19, u32 _zoneParam row key +0x1C, name[32] +0x20, world name[16] +0x40 and a base64 appearance string from +0x50",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000d",
+        "CharacterListPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-delete-list-refresh.md#the-reply-rebuilds-both-lists",
+        True,
+        "u8 +0x08 with bits 1 to 7 all zero clears the roster",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000d",
+        "CharacterListPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-world-list-records.md#delivery-and-order",
+        True,
+        "A set bit 0 of the +0x08 flags marks the final chunk and delivers the lists",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000d",
+        "CharacterListPacket",
+        "xivl-client-structs:manifests/lobby_character_list_projection.json",
+        True,
+        "Record windows have stride 0x1D0 from the start of the application",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000e",
+        "CharaCreatorPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-character-operation.md#layout",
+        True,
+        "Character operation reply: sequence u32 +0x00 logged only, record count u8 +0x09 where zero skips record handling, action u16 +0x0A and one 0x1D0-byte character record read at +0x10",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000f",
+        "SelectCharacterConfirmPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-game-login-handoff.md#fields",
+        True,
+        "Game login reply: u32 +0x08, logged by the client as ticketId, port u16 +0x56 and host from +0x58 up to 0x20 bytes",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000f",
+        "SelectCharacterConfirmPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-game-login-handoff.md#dialling",
+        True,
+        "Host and port dial the zone and chat connections, some pairs build no chat connection, and a nonzero +0x08 value is formatted as decimal text for each connection",
+    ),
+    (
+        "LobbyClientbound",
+        "0x000f",
+        "SelectCharacterConfirmPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-game-login-handoff.md#what-the-first-outbound-records-carry-back",
+        True,
+        "Each connection sends that decimal text in its type 1 setup record",
+    ),
+    (
+        "LobbyClientbound",
+        "0x0015",
+        "WorldListPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-world-list-records.md#world-record",
+        True,
+        "World list: u8 flags +0x08, u8 count +0x09, 0x50-byte records at +0x10 with u16 world id +0x00, u8 duplicate key +0x02, u8 row disable bits +0x03, u32 sort key +0x04 and NUL-terminated name +0x10",
+    ),
+    (
+        "LobbyClientbound",
+        "0x0016",
+        "ImportListPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-world-list-records.md#import-record",
+        True,
+        "Name import list: u8 flags +0x08, u8 count +0x09, 0x28-byte records at +0x10 with u8 duplicate key at record +0x04 and NUL-terminated list item text at record +0x08",
+    ),
+    (
+        "LobbyClientbound",
+        "0x0017",
+        "RetainerListPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/retainer-lobby-record-consumers.md#parser-and-distribution",
+        True,
+        "Retainer records: u8 flags +0x08 where mask 0xFE zero clears, u8 count +0x09, u16 +0x10 and 48-byte records at +0x1C, upserted into the character slot whose +0x04 matches record dword +0x04, keyed by record byte +0x08. A zero in either is rejected",
+    ),
+    (
+        "LobbyServerbound",
+        "0x0003",
+        "_0x0003Handler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-service-account-list.md#serverbound-0x0003",
+        True,
+        "+0x08 is account record byte +0x04 from s2c 0x000C, +0x09 is 0x11 and +0x0C is the chosen service account id",
+    ),
+    (
+        "LobbyServerbound",
+        "0x0005",
+        "SessionPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-service-account-list.md#serverbound-0x0005",
+        True,
+        "The texts are the launch SESSION_ID at +0x10 in 64 bytes, the game version at +0x50 in 32 bytes and the executable identity text from its embedded signature at +0x70 in 32 bytes",
+    ),
+    (
+        "LobbyServerbound",
+        "0x000b",
+        "CharacterModifyPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-character-operation.md#action-codes",
+        True,
+        "The u8 action is 1 reserve name, 2 make, 3 rename character, 4 delete, 6 rename retainer",
+    ),
+    (
+        "LobbyServerbound",
+        "0x000b",
+        "CharacterModifyPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-character-operation.md#request-fields",
+        True,
+        "The action byte is at application +0x11",
+    ),
+    (
+        "LobbyServerbound",
+        "0x000b",
+        "CharacterModifyPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/lobby-character-operation.md#make-is-segmented",
+        True,
+        "Make is sent in parts, with bit 0x80 of the action set while more of the string remains",
+    ),
+    (
+        "LobbyServerbound",
+        "0x000f",
+        "_0x000FHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/retainer-lobby-record-consumers.md#working-snapshot-and-local-result",
+        True,
+        "On a conditional path the state blocks come from a 0x90-byte result built by FUN_00DADA30 from the retainer working snapshot, grouping records by character key into up to eight slots and accepting index bytes 1 to 9, each with status 3 or 5 from record flag mask 0x0002",
+    ),
+    (
+        "LobbyServerbound",
+        "0x000f",
+        "_0x000FHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/retainer-lobby-record-consumers.md#snapshot-clone-and-command-construction",
+        True,
+        "The encoder writes that result on the successful-return path. Transmission is not proved",
+    ),
+    (
+        "WorldClientbound",
+        "0x0001",
+        "_0x0001",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "The Chat Down dispatcher maps 0x0001 to slot 2. It covers 0x0001, 0x0002, 0x0064, 0x00C8..0x00CB and 0x0190 at slots 2 to 9, and 0x0003 takes the default case",
+    ),
+    (
+        "WorldClientbound",
+        "0x0003",
+        "SendMessagePacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-connection-lifecycle.md#two-numbering-spaces",
+        True,
+        "On the chat connection, game opcode 0x0003 has no client effect: the Chat Down dispatcher takes its default case and the router ignores it",
+    ),
+    (
+        "WorldClientbound",
+        "0x017a",
+        "SynchGroupWorkValuesPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x017a",
+        "SynchGroupWorkValuesPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x017c",
+        "GroupHeaderPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x017c",
+        "GroupHeaderPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x017d",
+        "GroupMembersBeginPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x017d",
+        "GroupMembersBeginPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x017e",
+        "GroupMembersEndPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x017e",
+        "GroupMembersEndPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x017f",
+        "GroupMembersX08Packet",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x017f",
+        "GroupMembersX08Packet",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x0180",
+        "GroupMembersX16Packet",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x0180",
+        "GroupMembersX16Packet",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x0181",
+        "GroupMembersX32Packet",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x0181",
+        "GroupMembersX32Packet",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x0182",
+        "GroupMembersX64Packet",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x0182",
+        "GroupMembersX64Packet",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x0188",
+        "CreateNamedGroup",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x0188",
+        "CreateNamedGroup",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldClientbound",
+        "0x0189",
+        "CreateNamedGroupMultiple",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots",
+        True,
+        "No Chat-lane consumer found: the opcode is outside the eight Chat Down dispatcher values and the Chat router range",
+    ),
+    (
+        "WorldClientbound",
+        "0x0189",
+        "CreateNamedGroupMultiple",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/receive-dispatch-ranges.md#receive-dispatcher-ranges",
+        True,
+        "The Zone switch at 0x004DC690 has a dedicated handler for this opcode",
+    ),
+    (
+        "WorldServerbound",
+        "0x0133",
+        "GroupWorkUpdatePacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/chat-clientbound-opcodes.md#chat-up",
+        True,
+        "Lower bound from static references: Chat Up sends only 0x0002, 0x00C8, 0x00C9 and 0x012C, so no Chat producer of 0x0133 is known",
+    ),
+    (
+        "WorldServerbound",
+        "0x0133",
+        "GroupWorkUpdatePacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/client-update-requests.md#send-gate-shared-by-the-four",
+        True,
+        "The native 0x0133 builder 0x0075E950 submits to the Zone sink",
+    ),
+    (
+        "MapServerbound",
+        "0x0002",
+        "_0x0002Handler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/session-control-opcodes.md#second-record-byte-set",
+        True,
+        "The 16 bytes at application +0x04 come from the NetworkModule +0x254 string, set to the USERNAME environment value or client on the second s2c 0x0004 of a pair, after which module state 4 sends 0x0002 again. Application +0x14..+0x17 are not written by the builder. This supersedes the unproved source-string wording of the retained contract",
+    ),
+    (
+        "MapServerbound",
+        "0x0002",
+        "_0x0002Handler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/session-reload-handshake.md#initial-login",
+        True,
+        "That string is empty at login",
+    ),
+    (
+        "MapServerbound",
+        "0x01c9",
+        "_0x01C9Handler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-edits.md#command-slot",
+        True,
+        "Add blacklist name, called from the blacklist window handler 0x004CB0D0 on value 0x1F",
+    ),
+    (
+        "MapServerbound",
+        "0x01c9",
+        "_0x01C9Handler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-edits.md#clientbound-results",
+        True,
+        "s2c 0x01c9 carries the result",
+    ),
+    (
+        "MapServerbound",
+        "0x01ca",
+        "_0x01CAHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-edits.md#command-slot",
+        True,
+        "Remove blacklist name, called from the blacklist window handler 0x004CB0D0 on value 0x15",
+    ),
+    (
+        "MapServerbound",
+        "0x01ca",
+        "_0x01CAHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-edits.md#clientbound-results",
+        True,
+        "s2c 0x01ca carries the result",
+    ),
+    (
+        "MapServerbound",
+        "0x01cc",
+        "_0x01CCHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-edits.md#command-slot",
+        True,
+        "Add friend by name, called from the friend window handler 0x004CBFF0 on value 0x1F",
+    ),
+    (
+        "MapServerbound",
+        "0x01cc",
+        "_0x01CCHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-edits.md#clientbound-results",
+        True,
+        "s2c 0x01cc carries the result",
+    ),
+    (
+        "MapServerbound",
+        "0x01cd",
+        "_0x01CDHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-edits.md#command-slot",
+        True,
+        "Remove friend by name, called from the friend window handler 0x004CBFF0 on Button_Add value 0x15",
+    ),
+    (
+        "MapServerbound",
+        "0x01cd",
+        "_0x01CDHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-edits.md#clientbound-results",
+        True,
+        "s2c 0x01cd carries the result",
+    ),
+    (
+        "MapServerbound",
+        "0x01cf",
+        "_0x01CFHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-ignore-list-rows.md#clientbound-0x01cf",
+        True,
+        "The only callers of 0x004B7EF0 are the s2c 0x01CF handler 0x004C3DE0 for a next page and the friend list window entry handler",
+    ),
+    (
+        "MapServerbound",
+        "0x01cb",
+        "_0x01CBHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-replies.md#clientbound-0x01cb",
+        True,
+        "The s2c 0x01CB reply appends 0x20-byte name entries to the blacklist at R+0xC4C",
+    ),
+    (
+        "MapServerbound",
+        "0x01ce",
+        "_0x01CEHandler",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/friend-and-blacklist-replies.md#clientbound-0x01ce",
+        True,
+        "The s2c 0x01CE reply carries 0x28-byte entries with a name and a u64 id that are inserted into the friend map",
+    ),
+    (
+        "MapServerbound",
+        "0x01d2",
+        "GMTicketIssuesRequestPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/support-desk-exchange.md#windows",
+        True,
+        "Sent by the entry 8 support desk window handler, whose GM call window name is INFERRED",
+    ),
+    (
+        "MapServerbound",
+        "0x01d2",
+        "GMTicketIssuesRequestPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/support-desk-exchange.md#replies",
+        True,
+        "The s2c 0x01D2 reply is five 0x40-byte category names",
+    ),
+    (
+        "MapServerbound",
+        "0x01d5",
+        "GMSupportTicketPacket",
+        "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/support-desk-exchange.md#requests",
+        True,
+        "Support desk ticket submission sent by the entry 8 window handler 0x004C2A20 when Button_Send is 0x15, not a mail message",
     ),
 ]
 
