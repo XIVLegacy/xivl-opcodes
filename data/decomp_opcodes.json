@@ -10,6 +10,46 @@
     "source": "clientbound_dispatch_completion"
   },
   {
+    "opcode": 100,
+    "opcodeHex": "0x0064",
+    "name": "_0x0064",
+    "service": "world",
+    "direction": "clientbound",
+    "evidence": "ChatProtoDown dispatcher FUN_00E40630 maps clientbound opcode 0x0064 to callback-interface slot 4. Source: xivl-decomp:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots; binary SHA-256 9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9. The known caller installs ChatProtoDownDummyCallback, whose callback stubs are RET 0Ch. This identifies a structural clientbound Chat route, not a packet name, payload layout, application effect or server policy.",
+    "likely_role": "Chat slot-only opcode, no consumer found",
+    "source": "clientbound_dispatch_completion"
+  },
+  {
+    "opcode": 202,
+    "opcodeHex": "0x00ca",
+    "name": "_0x00CA",
+    "service": "world",
+    "direction": "clientbound",
+    "evidence": "ChatProtoDown dispatcher FUN_00E40630 maps clientbound opcode 0x00ca to callback-interface slot 7. Source: xivl-decomp:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots; binary SHA-256 9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9. The known caller installs ChatProtoDownDummyCallback, whose callback stubs are RET 0Ch. This identifies a structural clientbound Chat route, not a packet name or server policy. The router case that reads the record is cited separately.",
+    "likely_role": "Chat router case for an undelivered tell notice",
+    "source": "clientbound_dispatch_completion"
+  },
+  {
+    "opcode": 203,
+    "opcodeHex": "0x00cb",
+    "name": "_0x00CB",
+    "service": "world",
+    "direction": "clientbound",
+    "evidence": "ChatProtoDown dispatcher FUN_00E40630 maps clientbound opcode 0x00cb to callback-interface slot 8. Source: xivl-decomp:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots; binary SHA-256 9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9. The known caller installs ChatProtoDownDummyCallback, whose callback stubs are RET 0Ch. This identifies a structural clientbound Chat route, not a packet name or server policy. The router case that reads the record is cited separately.",
+    "likely_role": "Chat router case for a log line with a display type",
+    "source": "clientbound_dispatch_completion"
+  },
+  {
+    "opcode": 400,
+    "opcodeHex": "0x0190",
+    "name": "_0x0190",
+    "service": "world",
+    "direction": "clientbound",
+    "evidence": "ChatProtoDown dispatcher FUN_00E40630 maps clientbound opcode 0x0190 to callback-interface slot 9. Source: xivl-decomp:docs/net/chat-clientbound-opcodes.md#opcodes-and-slots; binary SHA-256 9341f2b4567440b310a4d494f5cc5599ca334ba51c8042247317ff466492f2e9. The known caller installs ChatProtoDownDummyCallback, whose callback stubs are RET 0Ch. This identifies a structural clientbound Chat route, not a packet name, payload layout, application effect or server policy.",
+    "likely_role": "Chat slot-only opcode, no consumer found",
+    "source": "clientbound_dispatch_completion"
+  },
+  {
     "opcode": 1,
     "opcodeHex": "0x0001",
     "name": "_0x0001",

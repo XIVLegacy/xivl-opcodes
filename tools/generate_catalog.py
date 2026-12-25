@@ -1492,6 +1492,7 @@ DECOMP_ANCHOR_OVERRIDES = [
     ("MapServerbound", "0x01d6", "_0x01D6Handler", "FUN_004B8370"),
     ("MapServerbound", "0x01db", "_0x01DB", "FUN_004C73D0"),
     ("MapServerbound", "0x0001", "PingPacket", "FUN_004E20A0"),
+    ("MapServerbound", "0x0004", "_0x0004", "FUN_004E20A0"),
     ("MapClientbound", "0x00e1", "_0x00E1", "FUN_0058C690"),
     ("MapClientbound", "0x0144", "SetActorSubStatePacket", "FUN_008A32C0"),
     ("MapClientbound", "0x0179", "SetActorStatusAllPacket", "FUN_008A3630"),
@@ -1593,6 +1594,31 @@ ZONE_DUMMY_CLUSTER_PRIOR = {
         "PlayerSearchInfoResultPacket",
         "MapServerOpcode::PlayerSearchInfoResult",
     ),
+}
+
+SLOT_PAGE_COMMIT = "af0f80ccaa24d5f63bd8d1fd069699626662c978"
+_RECRUIT_PAGE = "recruitment-request-reply-contract.md#one-operation-word"
+_ITEM_LIST_PAGE = "item-search-exchange.md#item-list-replies-0x01d7-0x01d8-0x01d9"
+_PRICE_VIEW_PAGE = "item-search-exchange.md#price-view-replies-0x01da-0x01db-0x01dc"
+# opcode: (application consumer VA, xivl-decomp docs/net page that names it)
+ZONE_DUMMY_APPLICATION_CONSUMERS = {
+    0x01C3: ("0x004C9B20", _RECRUIT_PAGE),
+    0x01C4: ("0x004C9B70", _RECRUIT_PAGE),
+    0x01C5: ("0x004B5EF0", _RECRUIT_PAGE),
+    0x01C6: ("0x004C9D60", _RECRUIT_PAGE),
+    0x01C7: ("0x004B5F50", _RECRUIT_PAGE),
+    0x01C8: ("0x004C9BB0", _RECRUIT_PAGE),
+    0x01D7: ("0x004EEAF0", _ITEM_LIST_PAGE),
+    0x01D8: ("0x00525DD0", _ITEM_LIST_PAGE),
+    0x01D9: ("0x00527EE0", _ITEM_LIST_PAGE),
+    0x01DA: ("0x004F11C0", _PRICE_VIEW_PAGE),
+    0x01DB: ("0x004F1210", _PRICE_VIEW_PAGE),
+    0x01DC: ("0x00526060", _PRICE_VIEW_PAGE),
+    0x01DD: (
+        "0x004B62C0",
+        "item-search-exchange.md#history-0x01da-request-and-0x01dd-reply",
+    ),
+    0x01DE: ("0x004D0DA0", "item-search-exchange.md#0x01db-request-and-0x01de-reply"),
 }
 
 
@@ -2501,7 +2527,9 @@ def apply_dispatch_catalog_completion(top: dict) -> int:
                 "observedIn": [],
                 "payloadLengths": [],
                 "confidence": "decomp_routed",
-                "notes": "dispatch_slot_evidence=data/decomp_opcodes.json#world.clientbound.0x0001; "
+                "notes": "dispatch_slot_evidence=data/decomp_opcodes.json#world.clientbound."
+                + row["opcodeHex"].lower()
+                + "; "
                 + row["evidence"]
                 + "; no_pcap_evidence",
             }
@@ -2551,6 +2579,15 @@ def apply_zone_dummy_cluster(top: dict) -> tuple[int, int]:
             "semantic_status=decomp_routed",
             "naming=placeholder retained because no retail packet class name is established",
         ]
+        consumer = ZONE_DUMMY_APPLICATION_CONSUMERS.get(opcode)
+        if consumer:
+            parts.insert(
+                2,
+                f"callback_scope=the ret 0xc body is the ZoneProtoDown callback slot "
+                f"only and the application consumer {consumer[0]} is reached through "
+                f"the selector FUN_004CE190; callback_scope_evidence=xivl-decomp@"
+                f"{SLOT_PAGE_COMMIT}:docs/net/{consumer[1]}; evidence_tier=STATIC",
+            )
         if prior_name:
             parts.append(f"prior_packet_label={prior_name}")
         if prior_anchor:
@@ -5570,6 +5607,440 @@ PAGE_CITATIONS = [
         "xivl-decomp@d18c68256aefae17ccee4bbd4d76ff9f7ed6df27:docs/net/support-desk-exchange.md#requests",
         True,
         "Support desk ticket submission sent by the entry 8 window handler 0x004C2A20 when Button_Send is 0x15, not a mail message",
+    ),
+]
+
+_NET = f"xivl-decomp@{SLOT_PAGE_COMMIT}:docs/net/"
+_ZONE_DOWN = _NET + "zone-down-callback-implementers.md"
+_LOBBY_CHAT = _NET + "lobby-chat-slot-only-opcodes.md"
+_SEND_GATE = _NET + "zone-up-send-gate.md"
+_SESSION = _NET + "session-control-opcodes.md"
+_CHAT_RECORDS = _NET + "chat-clientbound-records.md"
+_FERRY = _NET + "ferry-scene-notice-producer.md"
+_GATE_REJECT = (
+    "with AL=0 until manager state 3, and a rejected record is not queued or "
+    "replayed at this layer"
+)
+_UP_VIEW = (
+    "the accessor family is a view of Zone Up packets under construction and does "
+    "not indicate a Zone Down consumer"
+)
+
+# opcode: (callback slot, stub VA, compare-scan fact or None)
+ZONE_DOWN_INERT_SLOTS = {
+    0x00D2: (26, "0x00DB8670", None),
+    0x012C: (
+        46,
+        "0x00DB87B0",
+        "The cmp word [reg+2] sites that carry 0x012C are 0x00DC163E in the typed "
+        "accessor family and 0x00E4092E in an unreferenced accessor beside the chat "
+        f"dispatcher. INFERRED: {_UP_VIEW}",
+    ),
+    0x0147: (67, "0x00DB8900", None),
+    0x0171: (109, "0x00DB8BA0", None),
+    0x0172: (110, "0x00DB8BB0", None),
+    0x0173: (111, "0x00DB8BC0", None),
+    0x0174: (112, "0x00DB8BD0", None),
+    0x018C: (135, "0x00DB8D40", None),
+    0x01C2: (
+        164,
+        "0x00DB8F10",
+        "The one cmp word [reg+2] site that carries 0x01C2 is 0x00DC177E in the "
+        f"typed accessor family. INFERRED: {_UP_VIEW}",
+    ),
+    0x01F4: (
+        196,
+        "0x00DB9110",
+        "The cmp word [reg+2] sites that carry 0x01F4 are the lobby accessor "
+        "0x00DA445E and 0x00DC1B3E in the typed accessor family. INFERRED: lobby "
+        f"code is a different opcode namespace, and {_UP_VIEW}",
+    ),
+    0x01F5: (
+        197,
+        "0x00DB9120",
+        "The compares that carry 0x01F5 are 0x004E2BDE in the lobby pump 0x004E2850, "
+        "the lobby accessor 0x00DA447E, cmp eax at 0x00DA9ED7 in lobby code and "
+        "0x00DC1B5E in the typed accessor family. INFERRED: lobby code is a "
+        f"different opcode namespace, and {_UP_VIEW}",
+    ),
+    0x01F6: (
+        198,
+        "0x00DB9130",
+        "The one cmp word [reg+2] site that carries 0x01F6 is the lobby accessor "
+        "0x00DA449E, and the typed accessor family has no 0x01F6 member. INFERRED: "
+        "lobby code is a different opcode namespace and says nothing about Zone Down",
+    ),
+}
+# The element receivers were read only for the opcodes inside their ranges.
+_ELEMENT_RECEIVER_RANGE = {
+    0x00D2,
+    0x012C,
+    0x0147,
+    0x0171,
+    0x0172,
+    0x0173,
+    0x0174,
+    0x018C,
+}
+for _opcode, (_slot, _stub, _compares) in ZONE_DOWN_INERT_SLOTS.items():
+    _row = ("MapClientbound", f"0x{_opcode:04x}", f"_0x{_opcode:04X}")
+    _receivers = (
+        ", and the default or exit of the element receivers 0x004D8860, 0x0058CCA0 "
+        "and 0x0059CED0"
+        if _opcode in _ELEMENT_RECEIVER_RANGE
+        else ""
+    )
+    PAGE_CITATIONS.append(
+        (
+            *_row,
+            f"{_ZONE_DOWN}#dispatcher-cases-for-the-twelve-opcodes",
+            True,
+            f"Callback slot {_slot} target {_stub} is the three bytes ret 0Ch in both "
+            "the Dummy and Interface vtables, with no other reference and no call or "
+            "jump into the stub block",
+        )
+    )
+    PAGE_CITATIONS.append(
+        (
+            *_row,
+            f"{_ZONE_DOWN}#interpretation",
+            True,
+            "ZoneProtoDownDummyCallback is the only class found that implements the "
+            "Zone Down callback interface, exhaustive for classes with RTTI and for "
+            "static writers of the two vtables. INFERRED: the opcode is inert on Zone "
+            "Down. It reaches the common exit 0x004DD3A9 in 0x004DC690 and the reject "
+            f"path in 0x004CE190{_receivers}, and no payload byte is read on any path "
+            "found, which is a static lower bound",
+        )
+    )
+    if _opcode in (0x00D2, 0x0147):
+        PAGE_CITATIONS.append(
+            (
+                *_row,
+                f"{_ZONE_DOWN}#consequences-for-a-server-or-client-implementation",
+                True,
+                "No instruction in the client reads this payload, so a field layout "
+                "cannot be recovered from the client and needs capture evidence",
+            )
+        )
+    if _compares:
+        PAGE_CITATIONS.append(
+            (*_row, f"{_ZONE_DOWN}#opcode-compare-scan", True, _compares)
+        )
+
+_LOBBY_MAP_MISS = (
+    "INFERRED: no payload reader, and not inert. The record misses the reply map and "
+    "is offered to the registered operations, where the first one in map order whose "
+    "state is 2 takes its default arm, ends in state 4 and has its map node erased. "
+    "The effect does not depend on the payload, and with no operation in state 2 "
+    "nothing changes"
+)
+_CHAT_INERT = (
+    "fails the opcode 2 compare at 0x00DB44C7 in the pump 0x00DB4460, takes the "
+    "default of the router 0x004D8D10 and is released, with no payload byte read and "
+    "no state change"
+)
+PAGE_CITATIONS += [
+    (
+        "LobbyClientbound",
+        "0x0001",
+        "_0x0001",
+        f"{_LOBBY_CHAT}#lobby-down-dispatcher",
+        True,
+        "Slot 2 target 0x00DA2CE0 is ret 0xC in both vtables that carry the interface, "
+        "and the one direct caller of the dispatcher, at 0x00DAB241, installs the "
+        "LobbyProtoDownDummyCallback table 0x01128468",
+    ),
+    (
+        "LobbyClientbound",
+        "0x0001",
+        "_0x0001",
+        f"{_LOBBY_CHAT}#interpretation",
+        True,
+        _LOBBY_MAP_MISS,
+    ),
+    (
+        "LobbyClientbound",
+        "0x01f4",
+        "_0x01F4",
+        f"{_LOBBY_CHAT}#lobby-down-dispatcher",
+        True,
+        "The arm at 0x00DA426D calls slot 12. Its target 0x00DA2D80 is ret 0xC in "
+        "both vtables that carry the interface, and the one direct caller of the "
+        "dispatcher, at 0x00DAB241, installs the LobbyProtoDownDummyCallback table "
+        "0x01128468",
+    ),
+    (
+        "LobbyClientbound",
+        "0x01f4",
+        "_0x01F4",
+        f"{_LOBBY_CHAT}#interpretation",
+        True,
+        _LOBBY_MAP_MISS,
+    ),
+    (
+        "LobbyClientbound",
+        "0x0002",
+        "Error",
+        f"{_LOBBY_CHAT}#lobby-down-0x0002",
+        True,
+        "The route is the opcode 2 branch of 0x00DAD8F0, whose only reference is the "
+        "map-miss walk call at 0x00DA6C65. It calls operation vtable +8, 0x00DAD7B0, "
+        "which compares the dword at payload +0 with operation +0xC. On a match it "
+        "reads the dwords at payload +8 and +0xC and the word at +0x10, calls slot 2 "
+        "of the object at operation +0x34 and writes state 4. A mismatch moves to the "
+        "next operation",
+    ),
+    (
+        "WorldClientbound",
+        "0x0001",
+        "_0x0001",
+        f"{_LOBBY_CHAT}#interpretation",
+        True,
+        "INFERRED: inert on receive. The record reaches the ret 0xC stub 0x00E3FE10 "
+        f"in slot 2, {_CHAT_INERT}",
+    ),
+    (
+        "WorldClientbound",
+        "0x0064",
+        "_0x0064",
+        f"{_LOBBY_CHAT}#interpretation",
+        True,
+        "INFERRED: inert on receive. The record reaches the ret 0xC stub 0x00E3FE30 "
+        f"in slot 4, {_CHAT_INERT}",
+    ),
+    (
+        "WorldClientbound",
+        "0x0190",
+        "_0x0190",
+        f"{_LOBBY_CHAT}#interpretation",
+        True,
+        "INFERRED: inert on receive. The record reaches the ret 0xC stub 0x00E3FE80 "
+        f"in slot 9, {_CHAT_INERT}",
+    ),
+    (
+        "WorldClientbound",
+        "0x00ca",
+        "_0x00CA",
+        f"{_CHAT_RECORDS}#0x00ca-tell-not-delivered",
+        True,
+        "Router case 0x004D8EE9 copies a NUL-terminated string from application +0x00 "
+        "and does not read it after the copy. 0x004C80B0 queues text id 0x040F "
+        "whatever the record holds, so the application needs a NUL and the line does "
+        "not name the target. No length is received or checked. MEASURED: row 1039 of "
+        "xtx/_text_ui says the recipient of a tell could not be found",
+    ),
+    (
+        "WorldClientbound",
+        "0x00cb",
+        "_0x00CB",
+        f"{_CHAT_RECORDS}#0x00cb-line-with-a-display-type",
+        True,
+        "Router case 0x004D8DF7 reads a u16 display type at application +0x00, where "
+        "zero is replaced by 3, a NUL-terminated sender name at +0x04 and a "
+        "NUL-terminated message at +0x24. The two bytes at +0x02 are not read and no "
+        "length is received or checked. The line is stored through 0x004D8560, which "
+        "drops it when the name is in the blacklist",
+    ),
+    (
+        "WorldServerbound",
+        "0x012c",
+        "_0x012C",
+        f"{_LOBBY_CHAT}#chat-up-senders",
+        True,
+        "0x004DF9A0 is referenced only by the jump at 0x004D6D7A in thunk 0x004D6D70, "
+        "which has no direct reference and no raw pointer, so this sender body has no "
+        "static caller chain. A run-time computed call into the thunk is not excluded",
+    ),
+    (
+        "MapClientbound",
+        "0x0002",
+        "_0x02Packet",
+        f"{_SEND_GATE}#state-3-on-receive",
+        True,
+        "0x00DAE520 stores manager state 3 at 0x00DAE58E when the dequeued message has "
+        "header word +2 equal to 2, with no test of the current state, and the pump "
+        "sends the c2s 0x0006 record at 0x004E230A in the same pass. INFERRED: this "
+        "record is the reply that opens the zone up send gate, and until it arrives "
+        "the client submits no game message other than c2s 0x0002",
+    ),
+    (
+        "MapClientbound",
+        "0x0004",
+        "_0x0004",
+        f"{_SESSION}#path-of-a-record",
+        True,
+        "Callback slot 5 target 0x00DB8520 is the single instruction ret 0xC",
+    ),
+    (
+        "MapClientbound",
+        "0x0004",
+        "_0x0004",
+        f"{_SESSION}#two-receivers-per-record",
+        True,
+        "The application handler is the 0x004DC690 arm at 0x004DCD4C, and the loop "
+        "arm in 0x004E20A0 is the default that only releases the record. 0x0004 is "
+        "the one opcode that passes a closed dispatcher gate. No application byte is "
+        "read and no application size is checked. This supersedes the "
+        "dispatch_boundary wording that no application handler is identified",
+    ),
+    (
+        "MapClientbound",
+        "0x000e",
+        "LogoutPacket",
+        f"{_SESSION}#path-of-a-record",
+        True,
+        "Callback slot 15 target 0x00DB85C0 is the single instruction ret 0xC",
+    ),
+    (
+        "MapClientbound",
+        "0x000e",
+        "LogoutPacket",
+        f"{_SESSION}#two-receivers-per-record",
+        True,
+        "Dispatcher arm 0x004DCC65 in 0x004DC690 and loop arm 0x004E2311 in "
+        "0x004E20A0, shared with 0x0011. Neither reads the record size or an "
+        "application byte, and the loop arm still runs when the dispatcher gate is "
+        "closed",
+    ),
+    (
+        "MapClientbound",
+        "0x0011",
+        "QuitPacket",
+        f"{_SESSION}#path-of-a-record",
+        True,
+        "Callback slot 18 target 0x00DB85F0 is the single instruction ret 0xC",
+    ),
+    (
+        "MapClientbound",
+        "0x0011",
+        "QuitPacket",
+        f"{_SESSION}#two-receivers-per-record",
+        True,
+        "Dispatcher arm 0x004DCC92 in 0x004DC690 and loop arm 0x004E2311 in "
+        "0x004E20A0, shared with 0x000E. Neither reads the record size or an "
+        "application byte, and the loop arm still runs when the dispatcher gate is "
+        "closed",
+    ),
+    (
+        "MapClientbound",
+        "0x0011",
+        "QuitPacket",
+        f"{_SESSION}#loop-arm-and-serverbound-0x0004",
+        True,
+        "The shared loop arm writes 1 to NetworkModule byte +0x3B0 and sends c2s "
+        "0x0004 while the zone connection state is 3, and the next pass tears the "
+        "link down instead of receiving",
+    ),
+    (
+        "MapServerbound",
+        "0x0001",
+        "PingPacket",
+        f"{_SEND_GATE}#interpretation",
+        True,
+        "The (1, 0x28) record is sent at 0x004E24E7 through 0x004DD660. INFERRED: the "
+        f"sink 0x00DAE010 rejects it {_GATE_REJECT}",
+    ),
+    (
+        "MapServerbound",
+        "0x0002",
+        "_0x0002Handler",
+        f"{_SEND_GATE}#the-sink-0x00dae010",
+        True,
+        "The sink 0x00DAE010 admits only a record whose first dword is 2 while the "
+        "manager state is 1 or 2, does not check its size, and stores state 2 at "
+        "0x00DAE17D after the submit without testing the submit result. In state 3 "
+        "every record is submitted and in any other state none is",
+    ),
+    (
+        "MapServerbound",
+        "0x0002",
+        "_0x0002Handler",
+        f"{_SEND_GATE}#producers-of-a-value-2-record",
+        True,
+        "The 0x004E3348 send stores owner +0x250 = 5 only on nonzero AL and changes "
+        "nothing on zero AL. INFERRED: the request is offered again on each pass until "
+        "the sink accepts it, no resend after a submitted record was found, the reply "
+        "that opens the send path is clientbound 0x0002, and the 0x00DAE1E0 producer "
+        "is statically unreachable because no nonzero writer of manager byte +0x90 "
+        "was found. This narrows the response policy and next_static_edge wording of "
+        "the route record",
+    ),
+    (
+        "MapServerbound",
+        "0x0003",
+        "ChatMessagePacket",
+        f"{_SEND_GATE}#interpretation",
+        True,
+        "The (3, 0x230) record is sent at 0x004E048B with the pair {0, 0}. INFERRED: "
+        f"the sink 0x00DAE010 rejects it {_GATE_REJECT}",
+    ),
+    (
+        "MapServerbound",
+        "0x0004",
+        "_0x0004",
+        f"{_SESSION}#loop-arm-and-serverbound-0x0004",
+        True,
+        "Reply to a received s2c 0x000E or 0x0011, built by the shared loop arm "
+        "0x004E2311 of 0x004E20A0: opcode 4, size 0x18, application u32 at +0x00 is 0 "
+        "and the u32 at +0x04 is not written, send key {4, 0} at 0x004E235E. It is "
+        "sent only while the zone connection state is 3, and the next pass tears the "
+        "link down. This supersedes the tick-driven state transition role",
+    ),
+    (
+        "MapServerbound",
+        "0x0004",
+        "_0x0004",
+        f"{_SEND_GATE}#interpretation",
+        True,
+        "INFERRED: the sink 0x00DAE010 rejects the (4, 0x18) record sent at "
+        f"0x004E235E {_GATE_REJECT}",
+    ),
+    (
+        "MapServerbound",
+        "0x0006",
+        "LangaugeCodePacket",
+        f"{_SESSION}#serverbound-0x0006",
+        True,
+        "Two senders build the same record of size 0x18 with send key {0, 0}: the "
+        "loop arm of 0x004E20A0 on a received s2c 0x0002, with the language dword from "
+        "NetworkModule +0x230, and 0x004E0290, whose one caller is 0x004B3812 in 0x004B37F0. "
+        "INFERRED: 0x004B37F0 applies a language change and reports it, and its "
+        "run-time caller is not established",
+    ),
+    (
+        "MapServerbound",
+        "0x0006",
+        "LangaugeCodePacket",
+        f"{_SEND_GATE}#interpretation",
+        True,
+        "INFERRED: the loop arm send at 0x004E230A passes the sink 0x00DAE010 because "
+        "state 3 is stored earlier in the same pump pass, while the sink rejects the "
+        f"0x004E0290 send at 0x004E02EC {_GATE_REJECT}",
+    ),
+    (
+        "MapServerbound",
+        "0x00ce",
+        "_0x00CEHandler",
+        f"{_FERRY}#0x00ce-record-layout",
+        True,
+        "40-byte body: u32 selector at +0x00, a 32-byte zero-filled CutScene name at "
+        "+0x04 with at most 31 bytes copied, and four bytes at +0x24 that neither "
+        "constructor writes. The selector is 0 from the _play adapter through "
+        "0x0076D610, and from 0x00763DC0 it is 2 when the CutScene skip byte is zero "
+        "and 1 when it is nonzero",
+    ),
+    (
+        "MapServerbound",
+        "0x00d0",
+        "_0x00d0",
+        f"{_FERRY}#conditional-0x00d0-vector",
+        True,
+        "0x00763DC0 sends this record after 0x00CE only when its third argument byte "
+        "is nonzero. The record size is 0x110 and the application is exactly 0x100 "
+        "bytes, 64 dwords with zero padding after the selected entries and no count "
+        "field, sent even when no entry was selected. That the dwords are actor ids "
+        "is INFERRED. This supersedes the bulk snapshot role",
     ),
 ]
 
